@@ -119,7 +119,7 @@ input[type=checkbox]:checked{background-color:var(--acc);border-color:var(--acc)
 <div class="plan" id="plan"></div>
 </section>
 <section id="all">
-<h2>כל 73 המתכונים</h2>
+<h2>כל 74 המתכונים</h2>
 <p class="picked" id="allHint"></p>
 <input id="search" type="search" placeholder="חיפוש מתכון, פחמימה או מספר" aria-label="חיפוש מתכון">
 <div class="sel" id="list"></div>
@@ -134,14 +134,14 @@ input[type=checkbox]:checked{background-color:var(--acc);border-color:var(--acc)
 </section>
 <p class="note">כל המחירים הם מחירי מדף רגילים באתר רמי לוי, שבדקתי מוצר מוצר ב-11 עד 23 בדצמבר. "בקופה" הוא מה שמשלמים על אריזות שלמות. "שווי מה שנכנס למנות" הוא רק החלק שנכנס למתכון, והשאר (שמן, רטבים, תבלינים) נשאר בבית לפעם הבאה. בשר, דגים, ירקות ופירות נמכרים במשקל, אז הסכום שלהם לפי הכמות במתכון. מוצר בצבע כתום לא נמצא באתר, ומופיע במקומו המוצר הכי קרוב שמצאתי. <span class="est">*</span> אומר שהשווי בשימוש הוא הערכה, כי המוצר המקורי לא נמצא. "תבלינים" הוא שורה אחת לכל התבלינים במתכונים, לפי צנצנת פפריקה של רמי לוי ב-9 ₪; ברוב הבתים כבר יש אותם. ירכי עוף בטבלה הן עם עצם (29.90 ₪ לק"ג); פרגיות בלי עצם עולות 69.90 ₪ לק"ג. הסימונים נשמרים רק בדפדפן ובמכשיר שבו סימנת.</p>
 </main>
-<script src="data.js?v=20261223c"></script>
-<script src="book-data.js?v=20261223e"></script>
-<script src="recipe-steps.js?v=20261223c"></script>
+<script src="data.js?v=20261223f"></script>
+<script src="book-data.js?v=20261223f"></script>
+<script src="recipe-steps.js?v=20261223f"></script>
 <script>
 {
 const D=window.MP_DATA;
-const SAT=[14,32];
-const WHY={14:'סלמון, קישואים, פלפל ותפוחי אדמה בתבנית אחת בתנור. כ-29 גרם חלבון למנה, ונשמר 4 ימים במקרר.',32:'אטריות להקפצה עם פילה מדומה וברוקולי. כ-38 גרם חלבון למנה, מוכן מהר במחבת אחת.'};
+const SAT=[74,14];
+const WHY={74:'אמנון, גזר, פלפל ושעועית ירוקה ברוטב קארי אדום וקוקוס, עם אטריות אורז. כ-42 גרם חלבון למנה. נשמר רק יומיים, אז הוא לראשון ושני.',14:'סלמון, קישואים, פלפל ותפוחי אדמה בתבנית אחת בתנור. כ-29 גרם חלבון למנה. נשמר 4 ימים, אז הוא לשלישי ורביעי.'};
 const R=Object.fromEntries(D.recs.map(r=>[r.n,r]));
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const SK=SAT.join(',');
