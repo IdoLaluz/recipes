@@ -106,7 +106,7 @@ function amt(k,q,n){const it=D.items[k];if(!it)return ['',k];const lab=it[0],u=i
   if(u==='שיניים')return [q===1?'שן אחת':g(q)+' שיניים',lab];
   if(u==="יח'")return [q===0.5?'חצי':g(q),lab];
   const W={'קופסה':['קופסה','קופסאות'],'צרור':['צרור','צרורות'],'ראש':['ראש','ראשים'],'גבעולים':['גבעול','גבעולים'],'סלסלה':['סלסלה','סלסלות'],'רביעייה':['רביעייה','רביעיות']}[u]||[u,u];
-  if(q===1)return [W[0],lab];if(q===0.5)return ['חצי '+W[0],lab];if(Math.abs(q-0.3)<0.01)return ['שליש '+W[0],lab];if(q===1.5)return [W[0]+' וחצי',lab];
+  if(q===1)return [W[0],lab];if(q===0.5)return ['חצי '+W[0],lab];if(q===0.25)return ['רבע '+W[0],lab];if(Math.abs(q-0.3)<0.01)return ['שליש '+W[0],lab];if(q===1.5)return [W[0]+' וחצי',lab];
   return [g(q)+' '+W[1],lab]}
 let chap='all';
 document.getElementById('chips').innerHTML=[['all','הכול'],...CH.map(c=>[c[0],c[1]]),['star','מומלצים']].map(([k,t])=>`<button type="button" data-c="${k}"${k==='all'?' class="on"':''}>${t}</button>`).join('');
