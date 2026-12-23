@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>המטבח של עידו ואופיר</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700;900&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<style>
+header{padding:18px 0 22px;border-bottom:1px solid var(--ink)}
+.tiles{display:grid;gap:14px;margin:22px 0 40px}
+@media(min-width:700px){.tiles{grid-template-columns:1fr 1fr}}
+.tile{display:block;background:var(--card);border:1px solid var(--rule);border-radius:12px;overflow:hidden;text-decoration:none;color:var(--ink)}
+.tile img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--sand2)}
+.tile div{padding:14px 16px 18px}
+.tile h2{font-weight:900;font-size:28px;line-height:1.1;margin:0 0 6px}
+.tile p{margin:0;color:var(--mut);font-size:16px}
+.tile .go{display:inline-block;margin-top:10px;font:500 15px Heebo,system-ui,sans-serif;color:var(--acc)}
+</style>
+</head>
+<body>
+<div class="w">
+<nav class="topnav"><a href="./" aria-current="page">בית</a><a href="book.html">ספר המתכונים</a><a href="shop.html">רשימת קניות</a></nav>
+<header>
+<div class="kick">מבשלים בשבת, אוכלים טוב כל השבוע</div>
+<h1>המטבח של עידו ואופיר</h1>
+<p class="lead">ספר המתכונים לפרפ מיל ורשימת הקניות לשבת, במקום אחד.</p>
+</header>
+<main class="tiles">
+<a class="tile" href="book.html"><img src="img/r50.jpg" alt=""><div><h2>ספר המתכונים</h2><p>67 מתכונים לפי פרקים: עוף והודו, בקר וכבש, דגים וטופו. בכל מתכון מצרכים, שלבים ושמירה.</p><span class="go">לספר ←</span></div></a>
+<a class="tile" href="shop.html"><img src="img/r14.jpg" alt=""><div><h2>רשימת קניות</h2><p>בוחרים מתכונים, והרשימה מחשבת כמויות ומחירים. מסמנים מה כבר יש בבית.</p><span class="go">לרשימה ←</span></div></a>
+</main>
+</div>
+</body>
+</html>

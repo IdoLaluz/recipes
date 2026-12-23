@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ספר המתכונים של עידו ואופיר</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700;900&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<style>
+header{padding:4px 0 18px;border-bottom:1px solid var(--ink)}
+.tools{position:sticky;top:0;z-index:5;background:rgba(242,236,226,.96);backdrop-filter:blur(4px);border-bottom:1px solid var(--rule);padding:10px 0}
+#q{width:100%;font:16px Heebo,system-ui,sans-serif;min-height:46px;padding:0 14px;border:1px solid var(--rule);border-radius:23px;background:var(--card);color:var(--ink)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0 2px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;min-height:38px;font-size:14px;padding:0 14px}
+.count{font:400 13px Heebo,system-ui,sans-serif;color:var(--mut);margin-top:6px}
+.chap{margin:30px 0 8px}
+.chap h2{font-weight:900;font-size:30px;line-height:1.1;margin:0 0 4px;border-top:1px solid var(--ink);padding-top:10px}
+.chap p{margin:0;color:var(--mut);font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px;margin-top:12px}
+.card{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:center;background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:8px;text-decoration:none;color:var(--ink);min-height:112px}
+.card img{width:96px;height:96px;object-fit:cover;border-radius:6px;background:var(--sand2)}
+.card .no{font:700 12px Heebo,system-ui,sans-serif;color:var(--acc)}
+.card .t{font-weight:700;font-size:17px;line-height:1.25;margin:2px 0 4px}
+.card .s{font:400 12.5px/1.5 Heebo,system-ui,sans-serif;color:var(--mut)}
+.empty{color:var(--mut);margin:30px 0}
+/* recipe */
+#rv{padding-bottom:50px}
+.rbar{display:flex;gap:8px;justify-content:space-between;align-items:center;padding:12px 0;flex-wrap:wrap}
+.hero{margin:0 -16px;aspect-ratio:4/3;max-height:480px;background:var(--sand2);overflow:hidden}
+.hero img{width:100%;height:100%;object-fit:cover;display:block}
+@media(min-width:760px){.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}.hero{margin:0;border-radius:10px}}
+.rno{font-weight:900;font-size:40px;line-height:1;margin-top:16px}
+.rt{font-weight:700;font-size:clamp(28px,6.5vw,40px);line-height:1.1;margin:6px 0 10px}
+.desc{font-size:18px;margin:0 0 14px}
+.meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;border-top:1px solid var(--ink);padding-top:10px}
+.meta span,.fc .fl{display:block;font:400 12px Heebo,system-ui,sans-serif;color:var(--mut)}
+.meta b{font:500 15px/1.35 Heebo,system-ui,sans-serif}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:18px 0}
+@media(min-width:760px){.facts{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.fc{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:10px 12px}
+.fc .fv{display:block;font:700 22px/1.2 Heebo,system-ui,sans-serif;margin-top:2px}
+.fc .fv small{font-weight:400;font-size:12px;color:var(--mut)}
+.fc .fs{display:block;font:400 12.5px Heebo,system-ui,sans-serif;color:var(--mut)}
+.fc .m{margin-top:6px}
+.body h3{font:700 14px Heebo,system-ui,sans-serif;letter-spacing:.08em;border-top:1px solid var(--ink);padding-top:8px;margin:22px 0 8px}
+.body h3 span{font-weight:400;color:var(--mut);letter-spacing:0}
+@media(min-width:760px){.body{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:28px}}
+.ing{list-style:none;margin:0;padding:0}
+.ing li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:10px;padding:8px 0;border-bottom:1px solid var(--rule);font-size:16.5px}
+.ing .a{font:500 14.5px/1.5 Heebo,system-ui,sans-serif}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:30px minmax(0,1fr);gap:8px;margin:0 0 14px;font-size:17.5px;line-height:1.6}
+.steps li::before{content:counter(s);font-weight:900;font-size:22px;line-height:1.2;color:var(--acc)}
+.pack{background:var(--card);border-right:3px solid var(--acc);padding:10px 14px;border-radius:4px;font-size:16px;margin-top:10px}
+.src{margin-top:26px;border-top:1px solid var(--rule);padding-top:10px;font:400 13.5px/1.6 Heebo,system-ui,sans-serif;color:var(--mut)}
+.pn{display:flex;justify-content:space-between;gap:10px;margin-top:22px;flex-wrap:wrap}
+.pn a{max-width:48%}
+.foot{font:400 13px/1.6 Heebo,system-ui,sans-serif;color:var(--mut);margin:40px 0 30px;border-top:1px solid var(--rule);padding-top:12px}
+</style>
+</head>
+<body>
+<div class="w">
+<nav class="topnav"><a href="./">בית</a><a href="book.html" aria-current="page">ספר המתכונים</a><a href="shop.html">רשימת קניות</a></nav>
+</div>
+<div id="lv">
+<div class="w"><header>
+<div class="kick">ספר המתכונים</div>
+<h1>של עידו ואופיר</h1>
+<p class="lead">67 ארוחות צהריים לבישול בשבת ולאכילה מיום ראשון עד חמישי.</p>
+</header></div>
+<div class="tools"><div class="w">
+<input id="q" type="search" placeholder="חיפוש לפי שם, מספר או פחמימה" aria-label="חיפוש מתכון">
+<div class="chips" id="chips"></div>
+<div class="count" id="count"></div>
+</div></div>
+<main class="w" id="list"></main>
+<div class="w"><p class="foot">כל המתכונים נבחרו מאתרי מתכונים ומיוצרי תוכן של פרפ מיל. השלבים נכתבו מחדש בעברית עם ההתאמות שלנו, והקישור למתכון המקורי ושם הצלם מופיעים בתחתית כל מתכון. בריאות וקלות הם ציונים מ-1 עד 10. העלות למנה היא שווי מה שנכנס לסיר לפי מחירי מדף ברמי לוי, 11 עד 23 בדצמבר 2026. קלוריות וחלבון הם הערכה.</p></div>
+</div>
+<main class="w" id="rv" hidden></main>
+<script src="data.js"></script>
+<script src="recipe-steps.js"></script>
+<script src="book-data.js"></script>
+<script>
+{
+const D=window.MP_DATA,ST=window.RECIPE_STEPS||{S:{},SP:{}},B=window.MP_BOOK;
+const R=Object.fromEntries(D.recs.map(r=>[r.n,r]));
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const CH=[['poultry','עוף והודו','מעוף טחון ועד ירכיים בתנור. רוב המנות כאן מהמטבח היפני, התאילנדי והמקסיקני.'],
+ ['beef','בקר וכבש','תבשילים שמשתבחים למחרת, בשר מפורק לטורטיות וקערות מוקפצות מהירות.'],
+ ['fish','דגים','סלמון, דג לבן, טונה וקבב דג. מנות קלות יחסית שנאכלות בתחילת השבוע.'],
+ ['tofu','טופו','טופו פריך ברוטב בוטנים, נאגטס טופו ברוטב צ׳ילי מתוק ולימון, ומאפו טופו עם מעט בקר.']];
+const CHN={poultry:'עוף',beef:'בקר',fish:'דגים',tofu:'טופו'};
+const kick=n=>n===15||n===18?'הודו':n===29?'כבש':CHN[B[n].ch];
+const ORDER=Object.keys(B).map(Number).sort((a,b)=>B[a].b-B[b].b);
+const num=v=>parseInt(String(v).match(/\d+/)?.[0]||'0',10);
+const meter=(v,sm)=>`<span class="m${sm?' sm':''}" aria-hidden="true">${Array.from({length:10},(_,j)=>`<i${j<v?' class="on"':''}></i>`).join('')}</span>`;
+const g=x=>String(Math.round(x*100)/100);
+function amt(k,q,n){const it=D.items[k];if(!it)return ['',k];const lab=it[0],u=it[1];
+  if(k==='spice')return [g(q)+' גרם','תבלינים, יחד: '+(ST.SP[n]||'לפי הטעם')];
+  if(u==='גרם')return [q>=1000?g(q/1000)+' ק"ג':g(q)+' גרם',lab];
+  if(u==='מ"ל'){let s;if(q===3)s='חצי כפית';else if(q===5)s='כפית';else if(q===7)s='כפית וחצי';else if(q===10)s='2 כפיות';else if(q===15)s='כף';else if(q%15===0&&q<=60)s=(q/15)+' כפות';else s=q>=1000?g(q/1000)+' ליטר':g(q)+' מ"ל';return [s,lab]}
+  if(u==='שיניים')return [q===1?'שן אחת':g(q)+' שיניים',lab];
+  if(u==="יח'")return [q===0.5?'חצי':g(q),lab];
+  const W={'קופסה':['קופסה','קופסאות'],'צרור':['צרור','צרורות'],'ראש':['ראש','ראשים'],'גבעולים':['גבעול','גבעולים'],'סלסלה':['סלסלה','סלסלות'],'רביעייה':['רביעייה','רביעיות']}[u]||[u,u];
+  if(q===1)return [W[0],lab];if(q===0.5)return ['חצי '+W[0],lab];if(Math.abs(q-0.3)<0.01)return ['שליש '+W[0],lab];if(q===1.5)return [W[0]+' וחצי',lab];
+  return [g(q)+' '+W[1],lab]}
+let chap='all';
+document.getElementById('chips').innerHTML=[['all','הכול'],...CH.map(c=>[c[0],c[1]]),['star','מומלצים']].map(([k,t])=>`<button type="button" data-c="${k}"${k==='all'?' class="on"':''}>${t}</button>`).join('');
+function card(n){const r=R[n],b=B[n];return `<a class="card" href="#r${n}"><img src="${b.img}" alt="" loading="lazy" width="96" height="96"><span><span class="no">${n}${r.star?' · מומלץ':''}</span><div class="t">${esc(b.title)}</div><div class="s">${esc(r.carb)}<span class="sep"></span>${esc(b.time)}<br>בריאות ${num(r.h)} · קלות ${num(r.e)} · ${esc(r.cost)} למנה</div></span></a>`}
+function drawList(){const q=document.getElementById('q').value.trim();let shown=0;
+  const ok=n=>{const r=R[n],b=B[n];if(chap==='star'&&!r.star)return false;if(chap!=='all'&&chap!=='star'&&b.ch!==chap)return false;if(!q)return true;
+    if(/^\d+$/.test(q))return String(n)===q;return (b.title+' '+r.name+' '+r.carb+' '+b.desc+' '+kick(n)).includes(q)};
+  const h=CH.map(([k,t,intro])=>{const ns=ORDER.filter(n=>B[n].ch===k&&ok(n));shown+=ns.length;if(!ns.length)return '';
+    return `<section class="chap"><h2>${t}</h2><p>${intro}</p><div class="grid">${ns.map(card).join('')}</div></section>`}).join('');
+  document.getElementById('list').innerHTML=h||'<p class="empty">לא נמצא מתכון. אפשר לחפש לפי שם, מספר או פחמימה, למשל אורז.</p>';
+  document.getElementById('count').textContent=shown===67?'67 מתכונים':shown+' מתוך 67 מתכונים'}
+function drawRecipe(n){const r=R[n],b=B[n];const i=ORDER.indexOf(n),pv=ORDER[i-1],nx=ORDER[i+1];
+  const kc=(r.kp.match(/\d+/g)||[]);const hest=String(r.h).includes('הערכה');
+  const ing=r.it.map(([k,q])=>{const [a,l]=amt(k,q,n);return `<li><span class="a">${esc(a)}</span><span>${esc(l)}</span></li>`}).join('');
+  const steps=(ST.S[n]||[]).map(s=>`<li><span>${esc(s)}</span></li>`).join('');
+  document.getElementById('rv').innerHTML=`<div class="rbar"><a class="btn" href="#">→ כל המתכונים</a><a class="btn" href="shop.html">רשימת קניות</a></div>
+  <article><div class="top"><div class="hero"><img src="${b.img}" alt="${esc(b.title)}" width="${b.w}" height="${b.h}"></div>
+  <div><div class="rno">${n}</div><div class="kick">${esc(kick(n))}<span class="sep"></span>${esc(r.carb)}${r.star?' <span class="pill">מומלץ</span>':''}</div>
+  <h1 class="rt">${esc(b.title)}</h1><p class="desc">${esc(b.desc)}</p>
+  <div class="meta"><div><span>זמן כולל</span><b>${esc(b.time)}</b></div><div><span>מנות</span><b>${r.p}</b></div><div><span>שמירה</span><b>${esc(b.keep)}</b></div></div></div></div>
+  <div class="facts"><div class="fc"><span class="fl">בריאות${hest?' (הערכה)':''}</span><span class="fv">${num(r.h)}<small> מתוך 10</small></span>${meter(num(r.h))}</div>
+  <div class="fc"><span class="fl">קלות</span><span class="fv">${num(r.e)}<small> מתוך 10</small></span>${meter(num(r.e))}</div>
+  <div class="fc"><span class="fl">עלות</span><span class="fv">${esc(r.cost.replace(' ₪',''))}<small> ₪ למנה</small></span><span class="fs">כ-${Math.round(r.tot)} ₪ לסיר של ${r.p} מנות</span></div>
+  <div class="fc"><span class="fl">למנה (הערכה)</span><span class="fv">${kc[0]||''}<small> קלוריות</small></span><span class="fs">${kc[1]||''} גרם חלבון</span></div></div>
+  <div class="body"><div><h3>מצרכים <span>ל-${r.p} מנות</span></h3><ul class="ing">${ing}</ul></div>
+  <div><h3>אופן ההכנה</h3><ol class="steps">${steps}</ol>${b.note?`<div class="pack"><b>אריזה וחימום.</b> ${esc(b.note)}</div>`:''}</div></div>
+  <p class="src">${esc(b.cred)}<br><a href="${esc(b.src)}" target="_blank" rel="noopener">למתכון המקורי</a></p>
+  <nav class="pn">${pv?`<a class="btn" href="#r${pv}">→ ${esc(B[pv].title)}</a>`:'<span></span>'}${nx?`<a class="btn" href="#r${nx}">${esc(B[nx].title)} ←</a>`:''}</nav></article>`}
+let lastY=0;
+function route(){const m=location.hash.match(/^#r(\d+)$/);const n=m&&B[+m[1]]?+m[1]:null;const lv=document.getElementById('lv'),rv=document.getElementById('rv');
+  if(n){if(!lv.hidden)lastY=scrollY;drawRecipe(n);lv.hidden=true;rv.hidden=false;document.title=B[n].title+' · ספר המתכונים';scrollTo(0,0)}
+  else{rv.hidden=true;lv.hidden=false;document.title='ספר המתכונים של עידו ואופיר';scrollTo(0,lastY)}}
+document.getElementById('chips').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;chap=b.dataset.c;document.querySelectorAll('#chips button').forEach(x=>x.classList.toggle('on',x===b));drawList()});
+document.getElementById('q').addEventListener('input',drawList);
+addEventListener('hashchange',route);
+drawList();route();
+}
+</script>
+</body>
+</html>

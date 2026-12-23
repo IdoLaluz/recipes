@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>רשימת קניות לפרפ מיל</title>
+<meta name="claude:search" content="רשימת קניות לבישול מראש של כמה מתכונים בבת אחת. בוחרים מתכונים מתוך ספר המתכונים, והרשימה מאחדת את המרכיבים לפי מחלקות בסופר עם כמות ועלות משוערת לכל פריט. מסמנים מה כבר יש בבית והסכום לקנייה מתעדכן, כמו צ'קליסט קניות.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f6e7a8;--ink:#2a2416;--mute:#6b5d3e;--band:#2f5d3a;--bandink:#fff;--acc:#b8860b;--line:rgba(120,95,40,.28);--card:rgba(255,250,225,.45);--done:#9a8c6a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);font:16px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip;background-color:#f3e09a;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='c'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.012' numOctaves='5' seed='7'/%3E%3CfeDiffuseLighting lighting-color='%23fff3c4' surfaceScale='3.2'%3E%3CfeDistantLight azimuth='45' elevation='58'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23c)' opacity='.55'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.45 0 0 0 0 0.35 0 0 0 0 0.1 0 0 0 0.09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),radial-gradient(ellipse at 50% 40%,rgba(255,248,210,.6),rgba(205,170,80,.35) 85%);background-attachment:fixed,scroll,fixed;background-blend-mode:multiply,normal,normal}
+header{background:var(--band);color:var(--bandink);padding:28px 16px 22px}
+.w{max-width:1000px;margin:0 auto;padding:0 16px}
+header .w{padding:0}
+h1{font-size:clamp(30px,6vw,46px);line-height:1.05;margin:0 0 10px;font-weight:700}
+header p{margin:0;opacity:.9;max-width:62ch}
+.tot{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:18px}
+.tot div{font-size:14px;opacity:.9}
+.tot b{display:block;font-size:30px;line-height:1.1;font-weight:700}
+.tot .buy b{color:var(--acc)}
+.bar{position:sticky;top:0;z-index:5;background:rgba(243,224,154,.92);backdrop-filter:blur(4px);border-bottom:1px solid var(--line)}
+.bar .w{display:flex;gap:8px;flex-wrap:wrap;padding-block:10px;align-items:center}
+button{font:inherit;font-size:15px;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button.on{background:var(--band);color:#fff;border-color:var(--band)}
+button:focus-visible,input:focus-visible,label:focus-within{outline:3px solid var(--acc);outline-offset:2px}
+.picked{font-size:14px;color:var(--mute)}
+h2{font-size:22px;margin:28px 0 8px}
+.sel{display:grid;gap:8px;margin:8px 0 0}
+.sel .r{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.r .nm{font-weight:500}
+.r .meta{grid-column:2/4;font-size:13px;color:var(--mute)}
+.r .pp{font-size:14px;white-space:nowrap}
+.why{grid-column:2/4;font-size:14px}
+input[type=checkbox]{width:24px;height:24px;accent-color:var(--band);margin:0}
+#search{font:inherit;font-size:16px;min-height:44px;width:100%;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin:8px 0}
+#all{display:none}#all.open{display:block}
+.sec{margin-top:22px}
+.sec h3{font-size:17px;margin:0 0 6px;padding-bottom:6px;border-bottom:2px solid var(--band);display:flex;justify-content:space-between;gap:8px}
+.sec h3 span{font-weight:400;color:var(--mute);font-size:14px}
+.it{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 12px;align-items:center;padding:10px 4px;border-bottom:1px solid var(--line);cursor:pointer}
+.it .q{font-size:14px;color:var(--mute)}
+.it .c{white-space:nowrap;font-variant-numeric:tabular-nums}
+.it .u{grid-column:2/4;font-size:12.5px;color:var(--mute)}
+.it.have .n,.it.have .c{text-decoration:line-through;color:var(--done)}
+.est{color:var(--acc);font-weight:700}
+.pk{grid-column:2/4;font-size:14px;color:var(--ink)}
+.pk.nf{color:#b5530f}
+.note{font-size:14px;color:var(--mute);margin:26px 0 40px;max-width:70ch}
+.plan{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:8px}
+.plan div{background:var(--card);border-radius:10px;padding:10px 12px;font-size:14px}
+.plan b{display:block;font-size:15px}
+[hidden]{display:none!important}
+.xf{display:flex;gap:8px;margin:8px 0}
+.xf input{flex:1;font:inherit;font-size:18px;min-height:44px;background:transparent;border:none;border-bottom:2px solid var(--ink);color:var(--ink);padding:0 4px}
+.xf button{font-size:26px;min-width:52px}
+.xi{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 2px;border-bottom:1px solid var(--line)}
+.xi.have .n{color:var(--done);background:linear-gradient(transparent 50%,rgba(179,38,30,.7) 50% 58%,transparent 58%)}
+.xi .del{min-height:36px;min-width:40px;padding:0 10px;font-size:18px}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&family=Frank+Ruhl+Libre:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2b2418;--mute:#6e5f43;--band:#2b2418;--acc:#b3261e;--line:rgba(60,100,165,.30);--card:transparent;--done:#8e8169;--bg:#f3e2a0;--m:46px}
+@media(min-width:700px){:root{--m:78px}}
+body{font:17px/1.5 'Frank Ruhl Libre',Georgia,serif;color:var(--ink);background:#3b281b url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='900'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.004 0.08' numOctaves='4' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 0.42 0 0 0 0 0.28 0 0 0 0 0.17 0 0 0 1.6 -0.35'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' fill='%233b281b'/%3E%3Crect width='100%25' height='100%25' filter='url(%23w)'/%3E%3C/svg%3E");background-attachment:fixed}
+.desk{position:relative;max-width:880px;margin:0 auto;padding:30px 8px 70px;filter:drop-shadow(0 14px 22px rgba(0,0,0,.5)) drop-shadow(0 2px 2px rgba(0,0,0,.35))}
+.desk::before{content:'';position:absolute;z-index:6;top:16px;left:50%;width:150px;height:38px;margin-left:-75px;transform:rotate(-3deg);background:rgba(232,224,196,.62);clip-path:polygon(0 4%,4% 0,8% 6%,12% 1%,88% 2%,92% 7%,96% 0,100% 5%,100% 96%,96% 100%,92% 94%,88% 99%,12% 98%,8% 93%,4% 100%,0 95%);pointer-events:none}
+.desk::after{content:'';position:absolute;z-index:7;bottom:120px;left:28px;width:170px;height:170px;border-radius:50%;background:radial-gradient(circle,transparent 58%,rgba(120,70,20,.22) 62%,rgba(120,70,20,.10) 66%,transparent 70%),radial-gradient(circle at 60% 40%,rgba(130,80,25,.08),transparent 60%);mix-blend-mode:multiply;transform:rotate(18deg);pointer-events:none}
+.sheet{position:relative;padding-top:12px;clip-path:polygon(0 6px,4% 1px,8% 7px,12% 2px,16% 8px,20% 3px,24% 6px,28% 0,32% 7px,36% 3px,40% 8px,44% 2px,48% 6px,52% 1px,56% 7px,60% 3px,64% 8px,68% 2px,72% 6px,76% 0,80% 7px,84% 2px,88% 8px,92% 3px,96% 6px,100% 2px,100% 100%,0 100%);background-color:#f3e2a0;background-image:linear-gradient(to left,transparent calc(var(--m) - 13px),rgba(196,58,50,.55) calc(var(--m) - 13px) calc(var(--m) - 11.5px),transparent calc(var(--m) - 11.5px) calc(var(--m) - 8px),rgba(196,58,50,.42) calc(var(--m) - 8px) calc(var(--m) - 7px),transparent calc(var(--m) - 7px)),radial-gradient(circle at calc(100% - 17px) 50%,#3b281b 0 6px,rgba(60,40,20,.35) 7px,transparent 9px),radial-gradient(ellipse at 50% 45%,transparent 50%,rgba(150,100,20,.30) 100%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='700' height='700'%3E%3Cfilter id='c'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.011' numOctaves='5' seed='11'/%3E%3CfeDiffuseLighting lighting-color='%23fffbe8' surfaceScale='4.5'%3E%3CfeDistantLight azimuth='50' elevation='55'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23c)'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.4 0 0 0 0 0.3 0 0 0 0 0.1 0 0 0 0.10 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:auto,100% 210px,auto,700px 700px,220px 220px;background-repeat:no-repeat,repeat-y,no-repeat,repeat,repeat;background-blend-mode:normal,normal,normal,multiply,normal}
+.sheet .w{max-width:none;margin:0;padding-inline:var(--m) 22px}
+header{background:none;color:var(--ink);padding:42px 0 14px}
+h1{font-family:'Amatic SC',cursive;font-size:clamp(48px,11vw,78px);line-height:.95;letter-spacing:.5px;margin:0 0 6px;display:inline-block;padding-bottom:10px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='12'%3E%3Cpath d='M2 7 Q20 2 40 6 T80 6 T120 7 T158 5' fill='none' stroke='%23b3261e' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E") bottom/160px 12px repeat-x}
+header p{opacity:1;color:var(--mute);font-size:17px}
+.tot{gap:14px 30px;margin-top:20px;align-items:center}
+.tot div{opacity:1;color:var(--mute);font-size:14px}
+.tot b{font-family:'Amatic SC',cursive;font-size:44px;line-height:1;color:var(--ink)}
+.tot .buy{border:2.5px solid var(--acc);border-radius:52% 46% 55% 44%/58% 48% 52% 44%;padding:8px 22px 4px;transform:rotate(-3deg);color:var(--acc)}
+.tot .buy b{color:var(--acc)}
+.bar{background:rgba(243,226,160,.94);backdrop-filter:blur(3px);border-bottom:1.5px dashed rgba(43,36,24,.35)}
+button{font-family:'Amatic SC',cursive;font-size:25px;line-height:1;padding:4px 16px 0;background:transparent;color:var(--ink);border:2px solid var(--ink);border-radius:255px 18px 225px 18px/18px 225px 18px 255px}
+button.on{background:var(--ink);color:#f3e2a0;border-color:var(--ink)}
+button:active{transform:rotate(-1.5deg)}
+.picked{color:var(--mute);font-style:italic}
+h2{font-family:'Amatic SC',cursive;font-size:42px;line-height:1;margin:34px 0 8px}
+.sel{gap:0}
+.sel .r{background:none;border:none;border-bottom:1px solid var(--line);border-radius:0;padding:12px 2px}
+.r .nm{font-weight:700}
+.why{font-style:italic;color:#5a4a2c}
+input[type=checkbox]{appearance:none;-webkit-appearance:none;width:24px;height:24px;border:2px solid var(--ink);border-radius:4px 7px 3px 6px/6px 3px 7px 4px;background:rgba(255,252,235,.4) center/130% no-repeat;cursor:pointer;flex:none}
+input[type=checkbox]:checked{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 13 C6 15 8 18 9 21 C12 13 16 7 23 2' fill='none' stroke='%23b3261e' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+#search{background:transparent;border:none;border-bottom:2px solid var(--ink);border-radius:0;font-family:inherit;font-size:18px}
+.sec{margin-top:30px}
+.sec h3{font-family:'Amatic SC',cursive;font-size:32px;line-height:1;align-items:flex-end;border:none;padding-bottom:10px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='10'%3E%3Cpath d='M0 6 Q15 1 30 5 T60 5 T90 6 T120 5' fill='none' stroke='%232b2418' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") bottom/120px 10px repeat-x}
+.sec h3 span{font-family:'Frank Ruhl Libre',serif;font-size:15px;color:var(--mute)}
+.it{border-bottom:1px solid var(--line);padding:11px 2px}
+.it .n{font-weight:500}
+.it .c{font-weight:700}
+.it.have .n,.it.have .c{text-decoration:none;color:var(--done);background:linear-gradient(transparent 50%,rgba(179,38,30,.7) 50% 58%,transparent 58%)}
+.pk{font-size:14.5px;color:#4a3f2a}
+.plan{gap:14px;margin-top:16px}
+.plan div{border-radius:2px;padding:14px 14px 12px;box-shadow:0 6px 10px -4px rgba(60,40,10,.4);font-size:15px}
+.plan div:nth-child(4n+1){background:#ffd7e0;transform:rotate(-2deg)}
+.plan div:nth-child(4n+2){background:#cdeaff;transform:rotate(1.5deg)}
+.plan div:nth-child(4n+3){background:#d6f5c8;transform:rotate(-1deg)}
+.plan div:nth-child(4n){background:#fff3b0;transform:rotate(2deg)}
+.plan b{font-family:'Amatic SC',cursive;font-size:26px;line-height:1;margin-bottom:4px}
+.note{color:var(--mute);font-size:14px;font-style:italic;border-top:1.5px dashed rgba(43,36,24,.3);padding-top:16px}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Suez+One&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1d1810;--mute:#4a402d;--line:rgba(40,80,140,.32);--done:#857a64}
+body{font-weight:500}
+.sheet{background-color:#f6f0de;background-image:linear-gradient(to left,transparent calc(var(--m) - 13px),rgba(196,58,50,.6) calc(var(--m) - 13px) calc(var(--m) - 11.5px),transparent calc(var(--m) - 11.5px) calc(var(--m) - 8px),rgba(196,58,50,.45) calc(var(--m) - 8px) calc(var(--m) - 7px),transparent calc(var(--m) - 7px)),radial-gradient(circle at calc(100% - 17px) 50%,#3b281b 0 6px,rgba(60,40,20,.35) 7px,transparent 9px),radial-gradient(ellipse at 50% 45%,transparent 60%,rgba(160,120,50,.20) 100%),linear-gradient(rgba(70,120,185,.17) 1px,transparent 1px),linear-gradient(90deg,rgba(70,120,185,.17) 1px,transparent 1px),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='700' height='700'%3E%3Cfilter id='c'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.011' numOctaves='5' seed='11'/%3E%3CfeDiffuseLighting lighting-color='%23ffffff' surfaceScale='3'%3E%3CfeDistantLight azimuth='50' elevation='62'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23c)' opacity='.35'/%3E%3C/svg%3E");background-size:auto,100% 210px,auto,22px 22px,22px 22px,700px 700px;background-repeat:no-repeat,repeat-y,no-repeat,repeat,repeat,repeat;background-blend-mode:normal,normal,normal,normal,normal,multiply}
+.bar{background:rgba(246,240,222,.96)}
+button.on{color:#f6f0de}
+h2,.sec h3,button,.tot b,.plan b{font-family:'Suez One',Georgia,serif;letter-spacing:0}
+h2{font-size:30px}
+.sec h3{font-size:22px}
+button{font-size:17px;padding:2px 14px 0}
+.tot b{font-size:34px}
+.plan b{font-size:18px}
+header p,.picked,.note,.why{color:var(--mute)}
+.pk{color:#3a3122}
+.it .q,.it .u,.r .meta{color:var(--mute)}
+#recipes .rc{border-bottom:1px solid var(--line);padding:0}
+#recipes summary{list-style:none;cursor:pointer;min-height:52px;padding:12px 2px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center}
+#recipes summary::-webkit-details-marker{display:none}
+#recipes summary::after{content:'+';font:700 26px/1 'Suez One',Georgia,serif;grid-row:1/3;grid-column:2;color:var(--acc)}
+#recipes details[open] summary::after{content:'−'}
+#recipes .rt{font-family:'Suez One',Georgia,serif;font-size:19px;line-height:1.3}
+#recipes .rm{font-size:14px;color:var(--mute)}
+#recipes .rb{padding:0 2px 18px;font-size:17px;line-height:1.65}
+#recipes h4{font-family:'Suez One',Georgia,serif;font-weight:400;font-size:17px;margin:10px 0 4px}
+#recipes ul,#recipes ol{margin:0;padding-inline-start:24px}
+#recipes ul li{margin:2px 0}
+#recipes ol li{margin:0 0 10px;padding-inline-start:4px}
+#recipes ol li::marker{font-weight:700;color:var(--acc)}
+</style>
+<style>
+.topnav{max-width:880px;margin:0 auto;padding:12px 16px 0;display:flex;gap:18px;font:500 15px/1.4 'Frank Ruhl Libre',Georgia,serif;position:relative;z-index:9}
+.topnav a{color:#f6f0de;text-decoration:none;padding:8px 2px;border-bottom:2px solid transparent}
+.topnav a[aria-current]{border-bottom-color:#f6f0de}
+</style>
+</head>
+<body>
+<nav class="topnav"><a href="./">בית</a><a href="book.html">ספר המתכונים</a><a href="shop.html" aria-current="page">רשימת קניות</a></nav>
+<div class="desk"><div class="sheet">
+<header><div class="w">
+<h1>רשימת קניות לפרפ מיל</h1>
+<p id="lead">שתי מנות לשבת, 26 בדצמבר. מסמנים מה כבר יש בבית, והסכום לקנייה מתעדכן.</p>
+<div class="tot"><div class="buy">לקנות עכשיו<b id="tBuy">0 ₪</b></div><div>בקופה, הכול<b id="tAll">0 ₪</b></div><div>שווי מה שנכנס למנות<b id="tUse">0 ₪</b></div><div>מנות<b id="tPor">0</b></div></div>
+</div></header>
+<div class="bar"><div class="w">
+<button id="bPick" type="button">החלפת מתכונים</button>
+<button id="bSat" type="button">ההצעה לשבת</button>
+<button id="bClear" type="button">ניקוי סימונים</button>
+<span class="picked" id="picked"></span>
+</div></div>
+<main class="w">
+<section id="satBox">
+<h2>ההצעה לשבת</h2>
+<div class="sel" id="satList"></div>
+<div class="plan" id="plan"></div>
+</section>
+<section id="all">
+<h2>כל 67 המתכונים</h2>
+<input id="search" type="search" placeholder="חיפוש מתכון, פחמימה או מספר" aria-label="חיפוש מתכון">
+<div class="sel" id="list"></div>
+</section>
+<section id="shop"></section>
+<section id="recipes"></section>
+<section id="extra">
+<h2>לא לפרפ מיל</h2>
+<p class="picked">השלמות לבית וכל מה שצריך מחוץ למתכונים. מסמנים מה שכבר נקנה.</p>
+<form id="xf" class="xf"><input id="xi" type="text" placeholder="מה להוסיף? למשל נייר טואלט" aria-label="פריט חדש"><button type="submit" aria-label="הוספה">+</button></form>
+<div id="xl"></div>
+</section>
+<p class="note">כל המחירים הם מחירי מדף רגילים באתר רמי לוי, שבדקתי מוצר מוצר ב-11 עד 16 בדצמבר. "בקופה" הוא מה שמשלמים על אריזות שלמות. "שווי מה שנכנס למנות" הוא רק החלק שנכנס למתכון, והשאר (שמן, רטבים, תבלינים) נשאר בבית לפעם הבאה. בשר, דגים, ירקות ופירות נמכרים במשקל, אז הסכום שלהם לפי הכמות במתכון. מוצר בצבע כתום לא נמצא באתר, ומופיע במקומו המוצר הכי קרוב שמצאתי. <span class="est">*</span> אומר שהשווי בשימוש הוא הערכה, כי המוצר המקורי לא נמצא. "תבלינים" הוא שורה אחת לכל התבלינים במתכונים, לפי צנצנת פפריקה של רמי לוי ב-9 ₪; ברוב הבתים כבר יש אותם. ירכי עוף בטבלה הן עם עצם (29.90 ₪ לק"ג); פרגיות בלי עצם עולות 69.90 ₪ לק"ג. הסימונים נשמרים רק בדפדפן ובמכשיר שבו סימנת.</p>
+</main>
+</div></div>
+<script src="data.js"></script>
+<script src="recipe-steps.js"></script>
+<script>
+{
+const D=window.MP_DATA;
+const SAT=[14,32];
+const WHY={14:'סלמון, קישואים, פלפל ותפוחי אדמה בתבנית אחת בתנור. כ-29 גרם חלבון למנה, ונשמר 4 ימים במקרר.',32:'אטריות להקפצה עם פילה מדומה וברוקולי. כ-38 גרם חלבון למנה, מוכן מהר במחבת אחת.'};
+const PLAN=[['ראשון ושני','סלמון וירקות'],['שלישי ורביעי','יאקי אודון בקר'],['חמישי','לא מכוסה בשתי המנות']];
+const R=Object.fromEntries(D.recs.map(r=>[r.n,r]));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SK=SAT.join(',');
+let st={sel:SAT.slice(),have:{},sk:SK};
+try{const s=JSON.parse(localStorage.getItem('mp-shop')||'null');if(s&&Array.isArray(s.sel)){if(s.sk===SK)st=s;else st.have=s.have||{}}st.have=st.have||{};st.sk=SK}catch(e){}
+const save=()=>{try{localStorage.setItem('mp-shop',JSON.stringify(st))}catch(e){}};
+const fmtQ=(q,u)=>{if(u==='גרם'&&q>=1000)return (Math.round(q/10)/100)+' ק"ג';if(u==='מ"ל'&&q>=1000)return (Math.round(q/10)/100)+' ליטר';const v=Math.round(q*100)/100;return (v===0.5?'חצי':v)+' '+u};
+const nis=v=>(v<10?v.toFixed(2):v.toFixed(1)).replace(/\.0+$/,'').replace(/(\.\d)0$/,'$1')+' ₪';
+const row=(r,on,why)=>`<label class="r"><input type="checkbox" data-n="${r.n}" ${on?'checked':''}><span class="nm">${r.n}. ${esc(r.name)}${r.star?' ★':''}</span><span class="pp">${esc(r.cost)} למנה</span><span class="meta">${r.p} מנות · ${esc(r.carb)} · ${esc(r.kp)} · ${esc(r.store)}</span>${why?`<span class="why">${esc(why)}</span>`:''}</label>`;
+function drawSat(){document.getElementById('satList').innerHTML=SAT.map(n=>row(R[n],st.sel.includes(n),WHY[n])).join('');document.getElementById('plan').innerHTML=PLAN.map(p=>`<div><b>${p[0]}</b>${p[1]}</div>`).join('')}
+function drawList(){const q=document.getElementById('search').value.trim();document.getElementById('list').innerHTML=D.recs.filter(r=>!q||(r.n+' '+r.name+' '+r.carb).includes(q)).map(r=>row(r,st.sel.includes(r.n))).join('')}
+function pack(k,q){const [prod,size,lab,price,mode,stt]=D.pk[k];
+  if(stt==='none')return {c:0,t:'לא נמכר באתר רמי לוי, צריך לקנות בחנות אחרת',cls:'nf'};
+  if(stt==='np')return {c:0,t:prod+', המחיר עוד לא נבדק ולא נכנס לסכום',cls:'nf'};
+  const pre=stt==='nf'?'':'';let c,t;
+  if(mode==='kg'){const w=q/1000;c=w*price;t=`${prod}, כ-${fmtW(w)} ק"ג לפי ${price.toFixed(2)} ₪ לק"ג`}
+  else if(mode==='ukg'){const n=Math.ceil(q-0.01);c=n/size*price;t=`${prod}, ${n} יח' (כ-${size} בק"ג), ${price.toFixed(2)} ₪ לק"ג`}
+  else{const n=Math.max(1,Math.ceil(q/size-0.05));c=n*price;t=`${n} × ${prod}${lab?' '+lab:''}, ${price.toFixed(2)} ₪ לאריזה`}
+  if(stt==='sz')t+=' (הגודל או מספר היחידות באריזה בהערכה)';
+  return {c,t,cls:stt==='nf'?'nf':''}}
+const fmtW=w=>w<1?(Math.round(w*100)/100):(Math.round(w*10)/10);
+function drawShop(){
+  const m={};let por=0;
+  for(const n of st.sel){const r=R[n];if(!r)continue;por+=r.p;for(const [k,q] of r.it){(m[k]=m[k]||{q:0,by:[]}).q+=q;m[k].by.push(r.name)}}
+  let all=0,buy=0,use=0,h='',none=[];
+  for(const s of D.order){
+    const ks=Object.keys(m).filter(k=>D.items[k][2]===s).sort((a,b)=>D.items[a][0].localeCompare(D.items[b][0],'he'));
+    if(!ks.length)continue;let sub=0;
+    const rows=ks.map(k=>{const [nm,u,,pr,est]=D.items[k];const uc=m[k].q*pr;use+=uc;const p=pack(k,m[k].q);if(D.pk[k][5]==='none')none.push(nm);all+=p.c;sub+=p.c;const hv=!!st.have[k];if(!hv)buy+=p.c;
+      return `<label class="it${hv?' have':''}"><input type="checkbox" data-k="${k}" ${hv?'checked':''} aria-label="יש בבית"><span><span class="n">${esc(nm)}</span> <span class="q">${esc(fmtQ(m[k].q,u))} במתכון</span></span><span class="c">${['none','np'].includes(D.pk[k][5])?'?':nis(p.c)}</span><span class="pk ${p.cls}">${esc(p.t)}</span><span class="u">בשימוש כ-${esc(nis(uc))}${est?' <span class="est">*</span>':''} · ${esc([...new Set(m[k].by)].join(', '))}</span></label>`}).join('');
+    h+=`<div class="sec"><h3>${esc(D.sec[s])}<span>${nis(sub)}</span></h3>${rows}</div>`}
+  document.getElementById('shop').innerHTML=st.sel.length?`<h2>רשימת הקניות</h2><p class="picked">מסמנים את מה שכבר יש בבית. ליד כל מוצר: מה לקנות ברמי לוי, כמה אריזות ומחיר המדף. הסכום בצד הוא מה שמשלמים בקופה על המוצר.</p>`+h+(none.length?`<p class="picked">לא בסכום בקופה, כי לא נמכר באתר: ${esc(none.join(', '))}.</p>`:''):'<h2>רשימת הקניות</h2><p>לא נבחרו מתכונים.</p>';
+  document.getElementById('tAll').textContent=Math.round(all)+' ₪';
+  document.getElementById('tBuy').textContent=Math.round(buy)+' ₪';
+  document.getElementById('tUse').textContent=Math.round(use)+' ₪';
+  document.getElementById('tPor').textContent=por;
+  const isSat=st.sel.length===SAT.length&&SAT.every(n=>st.sel.includes(n));
+  document.getElementById('lead').textContent=isSat?'שתי מנות לשבת, 26 בדצמבר. מסמנים מה כבר יש בבית, והסכום לקנייה מתעדכן.':'הרשימה למתכונים שבחרת. מסמנים מה כבר יש בבית, והסכום לקנייה מתעדכן.';
+  document.getElementById('picked').textContent=st.sel.map(n=>R[n]?R[n].name:'').filter(Boolean).join(' · ');
+}
+const ST=window.RECIPE_STEPS||{S:{},SP:{}};
+const OPEN={};
+function drawRecipes(){const el=document.getElementById('recipes');const rs=st.sel.map(n=>R[n]).filter(Boolean);
+  if(!rs.length){el.innerHTML='';return}
+  el.innerHTML='<h2>המתכונים שבחרת</h2><p class="picked">לוחצים על שם המנה כדי לפתוח או לסגור את המתכון.</p>'+rs.map(r=>{
+    const ing=r.it.map(([k,q])=>{const it=D.items[k];if(!it)return '';const amt=fmtQ(q,it[1]);
+      if(k==='spice')return `<li><b>תבלינים</b> (${esc(amt)}): ${esc(ST.SP[r.n]||'לפי הטעם')}</li>`;
+      return `<li><b>${esc(it[0])}</b> · ${esc(amt)}</li>`}).join('');
+    const steps=(ST.S[r.n]||[]).map(s=>`<li>${esc(s)}</li>`).join('');
+    return `<details class="rc" data-rn="${r.n}"${OPEN[r.n]?' open':''}><summary><span class="rt">${r.n}. ${esc(r.name)}</span><span class="rm">${r.p} מנות · ${esc(r.store)}</span></summary><div class="rb"><h4>מצרכים</h4><ul>${ing}</ul><h4>אופן ההכנה</h4><ol>${steps||'<li>אין עדיין שלבים לעמוד הזה.</li>'}</ol></div></details>`}).join('')}
+document.getElementById('recipes').addEventListener('toggle',e=>{const d=e.target;if(d.dataset&&d.dataset.rn){if(d.open)OPEN[d.dataset.rn]=1;else delete OPEN[d.dataset.rn]}},true);
+function all(){drawSat();if(document.getElementById('all').classList.contains('open'))drawList();drawShop();drawRecipes()}
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset.n){const n=+t.dataset.n;st.sel=t.checked?[...new Set([...st.sel,n])]:st.sel.filter(x=>x!==n);save();all()}else if(t.dataset.k){if(t.checked)st.have[t.dataset.k]=1;else delete st.have[t.dataset.k];save();drawShop()}});
+document.getElementById('bPick').onclick=e=>{const a=document.getElementById('all');a.classList.toggle('open');e.currentTarget.classList.toggle('on');drawList();if(a.classList.contains('open'))a.scrollIntoView({behavior:'smooth'})};
+document.getElementById('bSat').onclick=()=>{st.sel=SAT.slice();save();all();document.getElementById('satBox').scrollIntoView({behavior:'smooth'})};
+document.getElementById('bClear').onclick=()=>{st.have={};save();drawShop()};
+document.getElementById('search').addEventListener('input',drawList);
+let X=[];try{X=JSON.parse(localStorage.getItem('mp-extra')||'[]');if(!Array.isArray(X))X=[]}catch(e){X=[]}
+const xsave=()=>{try{localStorage.setItem('mp-extra',JSON.stringify(X))}catch(e){}};
+function drawX(){const el=document.getElementById('xl');el.innerHTML=X.length?X.map((x,i)=>`<div class="xi${x.d?' have':''}"><input type="checkbox" data-x="${i}" ${x.d?'checked':''} aria-label="נקנה"><span class="n">${esc(x.t)}</span><button type="button" class="del" data-xd="${i}" aria-label="מחיקה">×</button></div>`).join(''):'<p class="picked">עוד אין פריטים.</p>'}
+document.getElementById('xf').addEventListener('submit',e=>{e.preventDefault();const i=document.getElementById('xi');const t=i.value.trim();if(!t)return;X.push({t,d:0});i.value='';xsave();drawX();i.focus()});
+document.getElementById('xl').addEventListener('change',e=>{const i=e.target.dataset.x;if(i===undefined)return;e.stopPropagation();X[+i].d=e.target.checked?1:0;xsave();drawX()});
+document.getElementById('xl').addEventListener('click',e=>{const b=e.target.closest('[data-xd]');if(!b)return;X.splice(+b.dataset.xd,1);xsave();drawX()});
+drawX();
+all();
+}
+</script>
+</body>
+</html>
