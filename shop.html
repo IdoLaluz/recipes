@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=2">
 <link rel="manifest" href="manifest.webmanifest?v=2">
@@ -10,13 +10,13 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="theme-color" content="#f2ece2">
-<meta name="description" content="בוחרים מנות לשבת, והרשימה מאחדת את המרכיבים לפי מחלקות בסופר עם כמות ועלות משוערת.">
+<meta name="theme-color" content="#2f5c3c">
+<meta name="description" content="כל המצרכים של מנות השבוע לפי מחלקות, עם מחיר לפי החנות.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="המטבח">
 <meta property="og:locale" content="he_IL">
-<meta property="og:title" content="רשימת קניות לפרפ מיל">
-<meta property="og:description" content="בוחרים מנות לשבת, והרשימה מאחדת את המרכיבים לפי מחלקות בסופר עם כמות ועלות משוערת.">
+<meta property="og:title" content="רשימת קניות">
+<meta property="og:description" content="כל המצרכים של מנות השבוע לפי מחלקות, עם מחיר לפי החנות.">
 <meta property="og:url" content="https://idolaluz.github.io/recipes/shop.html">
 <meta property="og:image" content="https://idolaluz.github.io/recipes/icons/og-image.png?v=1">
 <meta property="og:image:secure_url" content="https://idolaluz.github.io/recipes/icons/og-image.png?v=1">
@@ -25,242 +25,65 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="מזלג על רקע ירוק והמילה המטבח">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="רשימת קניות לפרפ מיל">
-<meta name="twitter:description" content="בוחרים מנות לשבת, והרשימה מאחדת את המרכיבים לפי מחלקות בסופר עם כמות ועלות משוערת.">
+<meta name="twitter:title" content="רשימת קניות">
+<meta name="twitter:description" content="כל המצרכים של מנות השבוע לפי מחלקות, עם מחיר לפי החנות.">
 <meta name="twitter:image" content="https://idolaluz.github.io/recipes/icons/og-image.png?v=1">
-<title>רשימת קניות לפרפ מיל</title>
-<meta name="claude:search" content="רשימת קניות לבישול מראש של כמה מתכונים בבת אחת. בוחרים מתכונים מתוך ספר המתכונים, והרשימה מאחדת את המרכיבים לפי מחלקות בסופר עם כמות ועלות משוערת לכל פריט. מסמנים מה כבר יש בבית והסכום לקנייה מתעדכן, כמו צ'קליסט קניות.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700;900&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=20261223d">
-<style>
-header{padding:4px 0 18px;border-bottom:1px solid var(--ink)}
-.tot{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
-@media(min-width:700px){.tot{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.tot>div{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:10px 12px;font:400 12.5px/1.4 Heebo,system-ui,sans-serif;color:var(--mut)}
-.tot b{display:block;font:700 24px/1.2 Heebo,system-ui,sans-serif;color:var(--ink);margin-top:2px}
-.tot .buy{border-color:var(--acc);background:#fff}
-.tot .buy b{color:var(--acc)}
-.bar{position:sticky;top:0;z-index:5;background:rgba(242,236,226,.96);backdrop-filter:blur(4px);border-bottom:1px solid var(--rule)}
-.bar .w{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding-block:10px}
-.bar button{min-height:40px;font-size:14px;padding:0 14px}
-.picked{font:400 13.5px/1.5 Heebo,system-ui,sans-serif;color:var(--mut)}
-h2{font-weight:900;font-size:28px;line-height:1.1;margin:30px 0 8px;border-top:1px solid var(--ink);padding-top:10px}
-input[type=checkbox]{appearance:none;-webkit-appearance:none;width:24px;height:24px;margin:0;flex:none;border:1.5px solid var(--ink);border-radius:5px;background:#fff center/16px no-repeat;cursor:pointer}
-input[type=checkbox]:checked{background-color:var(--acc);border-color:var(--acc);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 12.5l5 5L20 6.5' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
-.sel{display:grid;gap:8px;margin-top:8px}
-.sel .r{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:12px;background:var(--card);border:1px solid var(--rule);border-radius:10px;cursor:pointer}
-.r .nm{font-weight:700;font-size:17px;line-height:1.3}
-.r .pp{font:500 13.5px Heebo,system-ui,sans-serif;white-space:nowrap;color:var(--acc)}
-.r .meta{grid-column:2/4;font:400 12.5px/1.5 Heebo,system-ui,sans-serif;color:var(--mut)}
-.why{grid-column:2/4;font-size:15.5px;color:#3d3730}
-.plan{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-top:12px}
-.plan div{background:var(--sand2);border-radius:10px;padding:10px 12px;font-size:15px}
-.plan b{display:block;font:700 13px/1.4 Heebo,system-ui,sans-serif;color:var(--acc);margin-bottom:2px}
-#search{width:100%;font:16px Heebo,system-ui,sans-serif;min-height:46px;padding:0 14px;border:1px solid var(--rule);border-radius:23px;background:var(--card);color:var(--ink);margin:8px 0}
-#all{display:none}#all.open{display:block}
-.sec{margin-top:22px}
-.sec h3{display:flex;justify-content:space-between;gap:8px;font:700 14px/1.4 Heebo,system-ui,sans-serif;letter-spacing:.06em;margin:0 0 2px;padding-bottom:6px;border-bottom:1px solid var(--ink)}
-.sec h3 span{font-weight:500;letter-spacing:0;color:var(--mut)}
-.it{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 12px;align-items:center;padding:11px 2px;border-bottom:1px solid var(--rule);cursor:pointer}
-.it .n{font-weight:700;font-size:16.5px}
-.it .q{font:400 13px Heebo,system-ui,sans-serif;color:var(--mut)}
-.it .c{font:700 15px Heebo,system-ui,sans-serif;white-space:nowrap;font-variant-numeric:tabular-nums}
-.it .pk,.it .u{grid-column:2/4;font:400 12.5px/1.5 Heebo,system-ui,sans-serif;color:var(--mut)}
-.it .pk{color:#4a443c}
-.pk.nf{color:#b5530f!important}
-.it.have .n,.it.have .c{text-decoration:line-through;color:#a39a8e}
-.it.have{opacity:.75}
-.est{color:var(--acc);font-weight:700}
-#recipes .rc{background:var(--card);border:1px solid var(--rule);border-radius:10px;margin-top:8px}
-#recipes summary{list-style:none;cursor:pointer;min-height:54px;padding:12px 14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center}
-#recipes summary::-webkit-details-marker{display:none}
-#recipes summary::after{content:'+';font:500 24px/1 Heebo,system-ui,sans-serif;grid-row:1/3;grid-column:2;color:var(--acc)}
-#recipes details[open] summary::after{content:'−'}
-#recipes .rt{font-weight:700;font-size:17.5px;line-height:1.3}
-#recipes .rm{font:400 12.5px Heebo,system-ui,sans-serif;color:var(--mut)}
-#recipes .rb{padding:0 14px 16px;font-size:16.5px;line-height:1.6}
-#recipes h4{font:700 13.5px Heebo,system-ui,sans-serif;letter-spacing:.06em;border-top:1px solid var(--rule);padding-top:8px;margin:10px 0 6px}
-#recipes ul,#recipes ol{margin:0;padding-inline-start:22px}
-#recipes ul li{margin:3px 0}
-#recipes ol li{margin:0 0 10px}
-#recipes ol li::marker{font-weight:700;color:var(--acc)}
-.xf{display:flex;gap:8px;margin:10px 0}
-.xf input{flex:1;font:16px Heebo,system-ui,sans-serif;min-height:46px;padding:0 14px;border:1px solid var(--rule);border-radius:23px;background:var(--card);color:var(--ink)}
-.xf button{min-width:48px;font-size:22px;padding:0}
-.xi{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 2px;border-bottom:1px solid var(--rule)}
-.xi.have .n{text-decoration:line-through;color:#a39a8e}
-.xi .del{min-height:36px;min-width:40px;padding:0 10px;font-size:18px;border-color:var(--rule)}
-.mode{display:inline-block;font:500 13px/1.4 Heebo,system-ui,sans-serif;padding:4px 10px;border-radius:12px;background:var(--sand2);color:var(--ink);margin:0 0 4px}
-.mode.sug{background:var(--acc);color:#fff}
-.r.wk{cursor:default;grid-template-columns:minmax(0,1fr) auto}
-.r.wk .meta,.r.wk .why,.r.wk .acts{grid-column:1/3}
-.acts{display:flex;gap:8px;margin-top:6px}
-.acts button{min-height:36px;font-size:13.5px;padding:0 14px}
-#satBox,#all{scroll-margin-top:96px}
-#bAdd{min-height:40px;font-size:14px;margin-top:4px}
-.plh{font:700 14px/1.4 Heebo,system-ui,sans-serif;letter-spacing:.06em;margin:22px 0 2px;padding-bottom:6px;border-bottom:1px solid var(--ink)}
-.plan div small{display:block;font:400 12px/1.45 Heebo,system-ui,sans-serif;color:var(--mut);margin-top:4px}
-.plan div.no{background:#f4e3d3}
-.plan div.no b{color:#b5530f}
-.plan div.xtra{background:var(--card);border:1px dashed var(--rule)}
-.r.pick{width:100%;text-align:right;font:inherit;color:inherit;min-height:0;border-radius:10px;display:grid;justify-content:stretch;align-items:center;grid-template-columns:minmax(0,1fr) auto}
-.r.pick .meta{grid-column:1/3}
-#allHint button{min-height:32px;font-size:13px;padding:0 12px;margin-inline-start:6px}
-.note{font:400 13px/1.6 Heebo,system-ui,sans-serif;color:var(--mut);margin:30px 0 40px;border-top:1px solid var(--rule);padding-top:12px}
-</style>
+<title>רשימת קניות</title>
+<link rel="preload" href="fonts/karantina-hebrew.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="expect" href="#end" blocking="render">
+<link rel="stylesheet" href="site.css?v=20261227b">
 </head>
-<body>
-<div class="w"><nav class="topnav"><a href="./">בית</a><a href="book.html">ספר המתכונים</a><a href="shop.html" aria-current="page">רשימת קניות</a></nav></div>
-<header><div class="w">
-<div class="kick">רשימת קניות</div>
-<h1>לפרפ מיל</h1>
-<p id="lead">שתי מנות לשבת, 26 בדצמבר. מסמנים מה כבר יש בבית, והסכום לקנייה מתעדכן.</p>
-<div class="tot"><div class="buy">לקנות עכשיו<b id="tBuy">0 ₪</b></div><div>בקופה, הכול<b id="tAll">0 ₪</b></div><div>שווי מה שנכנס למנות<b id="tUse">0 ₪</b></div><div>מנות<b id="tPor">0</b></div></div>
-</div></header>
-<div class="bar"><div class="w">
-<button id="bPick" type="button">החלפת מתכונים</button>
-<button id="bSat" type="button">ההצעה לשבת</button>
-<button id="bClear" type="button">ניקוי סימונים</button>
-<span class="picked" id="picked"></span>
-</div></div>
+<body data-page="shop">
+<header class="top"><div class="w"><h1>קניות</h1></div></header>
+<div id="sync" class="sync" hidden></div>
+<div class="stick"><div class="w" id="head"></div></div>
 <main class="w">
-<section id="satBox">
-<h2 id="wkTitle">ההצעה לשבת</h2>
-<p id="wkBadge" class="mode sug"></p>
-<div class="sel" id="satList"></div>
-<p><button type="button" id="bAdd">+ הוספת מנה</button></p>
-<h3 class="plh">סידור השבוע</h3>
-<p class="picked">מבשלים בשבת. 4 מנות מספיקות ליומיים לשניים, והמנה שנשמרת פחות ימים באה ראשונה.</p>
-<div class="plan" id="plan"></div>
-</section>
-<section id="all">
-<h2>כל 74 המתכונים</h2>
-<p class="picked" id="allHint"></p>
-<input id="search" type="search" placeholder="חיפוש מתכון, פחמימה או מספר" aria-label="חיפוש מתכון">
-<div class="sel" id="list"></div>
-</section>
-<section id="shop"></section>
-<section id="recipes"></section>
-<section id="extra">
-<h2>לא לפרפ מיל</h2>
-<p class="picked">השלמות לבית וכל מה שצריך מחוץ למתכונים. מסמנים מה שכבר נקנה.</p>
-<form id="xf" class="xf"><input id="xi" type="text" placeholder="מה להוסיף? למשל נייר טואלט" aria-label="פריט חדש"><button type="submit" aria-label="הוספה">+</button></form>
-<div id="xl"></div>
-</section>
-<p class="note">כל המחירים הם מחירי מדף רגילים באתר רמי לוי, שבדקתי מוצר מוצר ב-11 עד 23 בדצמבר. "בקופה" הוא מה שמשלמים על אריזות שלמות. "שווי מה שנכנס למנות" הוא רק החלק שנכנס למתכון, והשאר (שמן, רטבים, תבלינים) נשאר בבית לפעם הבאה. בשר, דגים, ירקות ופירות נמכרים במשקל, אז הסכום שלהם לפי הכמות במתכון. מוצר בצבע כתום לא נמצא באתר, ומופיע במקומו המוצר הכי קרוב שמצאתי. <span class="est">*</span> אומר שהשווי בשימוש הוא הערכה, כי המוצר המקורי לא נמצא. "תבלינים" הוא שורה אחת לכל התבלינים במתכונים, לפי צנצנת פפריקה של רמי לוי ב-9 ₪; ברוב הבתים כבר יש אותם. ירכי עוף בטבלה הן עם עצם (29.90 ₪ לק"ג); פרגיות בלי עצם עולות 69.90 ₪ לק"ג. הסימונים נשמרים רק בדפדפן ובמכשיר שבו סימנת.</p>
+<div id="nst"></div>
+<p class="lead" id="lead"></p>
+<div id="list" class="list"></div>
+<div id="till"></div>
+<p class="foot"><span id="foot"></span>מחירי הבסיס הם מחירי מדף באתר רמי לוי, 11 עד 23 בדצמבר. בשר, דגים, ירקות ופירות מחושבים לפי המשקל במתכון.</p>
 </main>
-<script src="data.js?v=20261223h"></script>
-<script src="book-data.js?v=20261223h"></script>
-<script src="recipe-steps.js?v=20261223h"></script>
+<nav id="tabs" class="tabs" aria-label="ניווט"></nav>
+<script src="data.js?v=20261227b"></script>
+<script src="book-data.js?v=20261227b"></script>
+<script src="recipe-steps.js?v=20261227b"></script>
+<script src="week.js?v=20261227b"></script>
+<script src="firebase-config.js?v=20261227b"></script>
+<script src="shared.js?v=20261227b"></script>
+<script src="app.js?v=20261227b"></script>
 <script>
 {
-const D=window.MP_DATA;
-const SAT=[74,14];
-const WHY={74:'אמנון, גזר, פלפל ושעועית ירוקה ברוטב קארי אדום וקוקוס, עם אטריות אורז. כ-42 גרם חלבון למנה. נשמר רק יומיים, אז הוא לראשון ושני.',14:'סלמון, קישואים, פלפל ותפוחי אדמה בתבנית אחת בתנור. כ-29 גרם חלבון למנה. נשמר 4 ימים, אז הוא לשלישי ורביעי.'};
-const R=Object.fromEntries(D.recs.map(r=>[r.n,r]));
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const SK=SAT.join(',');
-let st={sel:SAT.slice(),have:{},sk:SK};
-try{const s=JSON.parse(localStorage.getItem('mp-shop')||'null');if(s&&Array.isArray(s.sel)){if(s.sk===SK)st=s;else st.have=s.have||{}}st.have=st.have||{};st.sk=SK}catch(e){}
-const save=()=>{try{localStorage.setItem('mp-shop',JSON.stringify(st))}catch(e){}};
-const fmtQ=(q,u)=>{if(u==='גרם'&&q>=1000)return (Math.round(q/10)/100)+' ק"ג';if(u==='מ"ל'&&q>=1000)return (Math.round(q/10)/100)+' ליטר';const v=Math.round(q*100)/100;return (v===0.5?'חצי':v)+' '+u};
-const nis=v=>(v<10?v.toFixed(2):v.toFixed(1)).replace(/\.0+$/,'').replace(/(\.\d)0$/,'$1')+' ₪';
-const row=(r,on,why)=>`<label class="r"><input type="checkbox" data-n="${r.n}" ${on?'checked':''}><span class="nm">${r.n}. ${esc(r.name)}${r.star?' ★':''}</span><span class="pp">${esc(r.cost)} למנה</span><span class="meta">${r.p} מנות · ${esc(r.carb)} · ${esc(r.kp)} · ${esc(r.store)}</span>${why?`<span class="why">${esc(why)}</span>`:''}</label>`;
-const BK=window.MP_BOOK||{};
-const DAYS=['ראשון','שני','שלישי','רביעי','חמישי'];
-function keepInfo(n){const t=(BK[n]&&BK[n].keep)||(R[n]&&R[n].store)||'';
-  let days=null;const m=t.match(/(\d+)(?:\s*(?:-|עד)\s*\d+)?\s*ימים/);if(m)days=+m[1];else if(/יומיים/.test(t))days=2;
-  const frz=/מקפיא|קופא/.test(t)&&!/לא להקפיא/.test(t);return {t,days,frz,est:/הערכה/.test(t)}}
-const short=n=>{const b=BK[n];return R[n]?R[n].name:(b?b.title:'')};
-function plan(){const out=[];const ds=st.sel.filter(n=>R[n]).map(n=>({n,k:keepInfo(n),left:Math.floor(R[n].p/2)}));
-  ds.sort((a,b)=>(a.k.days==null?99:a.k.days)-(b.k.days==null?99:b.k.days));
-  let i=0;for(let d=1;d<=5;d++){while(i<ds.length&&ds[i].left<=0)i++;
-    if(i>=ds.length){out.push({d,txt:'לא מכוסה',cls:'no'});continue}
-    const x=ds[i];x.left--;let note='',cls='';
-    const first=!x.seen;x.seen=1;
-    if(x.k.days==null){if(first)note=x.k.frz?'המקור לא מציין כמה ימים במקרר, אבל המנה קופאת טוב':'המקור לא מציין כמה ימים זה נשמר במקרר'}
-    else if(d>x.k.days){if(x.k.frz)note=`נשמר ${x.k.days} ימים במקרר, אז להקפיא את המנה הזו בשבת ולהפשיר יום לפני`;else{note=`לא מכוסה: נשמר רק ${x.k.days} ימים במקרר ולא מתאים להקפאה`;cls='no'}}
-    out.push({d,txt:short(x.n),note,cls})}
-  const ex=ds.filter(x=>x.left>0);return {out,extra:ex.reduce((a,x)=>a+x.left,0),efrz:ex.length&&ex.every(x=>x.k.frz)}}
-const isSatSel=()=>st.sel.length===SAT.length&&SAT.every(n=>st.sel.includes(n));
-let swapFrom=null;
-function card(n){const r=R[n];if(!r)return '';const why=isSatSel()?WHY[n]:'';const k=keepInfo(n);
-  return `<div class="r wk"><span class="nm">${r.n}. ${esc(r.name)}${r.star?' ★':''}</span><span class="pp">${esc(r.cost)} למנה</span><span class="meta">${r.p} מנות · ${esc(r.carb)} · ${esc(r.kp)} · ${esc(k.t||'המקור לא מציין')}</span>${why?`<span class="why">${esc(why)}</span>`:''}<span class="acts"><button type="button" data-swap="${n}">החלפה</button><button type="button" data-rm="${n}">הסרה</button></span></div>`}
-function drawSat(){const sat=isSatSel();
-  document.getElementById('wkTitle').textContent=sat?'ההצעה לשבת':'המנות שבחרת לשבוע';
-  document.getElementById('wkBadge').textContent=sat?'זו ההצעה לשבת':'בחירה שלך, לא ההצעה לשבת';
-  document.getElementById('wkBadge').className='mode'+(sat?' sug':'');
-  document.getElementById('satList').innerHTML=st.sel.length?st.sel.map(card).join(''):'<p class="picked">עוד לא נבחרו מנות.</p>';
-  const p=plan();
-  document.getElementById('plan').innerHTML=st.sel.length?p.out.map(o=>`<div class="${o.cls}"><b>${DAYS[o.d-1]}</b>${esc(o.txt)}${o.note?`<small>${esc(o.note)}</small>`:''}</div>`).join('')+(p.extra?`<div class="xtra"><b>נשאר</b>עוד ${p.extra*2} מנות אחרי חמישי${p.efrz?'<small>אפשר להקפיא לשבוע הבא</small>':''}</div>`:''):''}
-function drawList(){const q=document.getElementById('search').value.trim();
-  const hd=document.getElementById('allHint');hd.innerHTML=swapFrom?`בוחרים מנה במקום <b>${esc(short(swapFrom))}</b>. <button type="button" id="swapCancel">ביטול</button>`:'מסמנים כדי להוסיף מנה לשבוע, ומורידים סימון כדי להסיר.';
-  document.getElementById('list').innerHTML=D.recs.filter(r=>!q||(r.n+' '+r.name+' '+r.carb).includes(q)).filter(r=>!swapFrom||!st.sel.includes(r.n)).map(r=>swapFrom?`<button type="button" class="r pick" data-to="${r.n}"><span class="nm">${r.n}. ${esc(r.name)}${r.star?' ★':''}</span><span class="pp">${esc(r.cost)} למנה</span><span class="meta">${r.p} מנות · ${esc(r.carb)} · ${esc(keepInfo(r.n).t||'המקור לא מציין')}</span></button>`:row(r,st.sel.includes(r.n))).join('')}
-function openList(){const a=document.getElementById('all');a.classList.add('open');document.getElementById('bPick').classList.add('on');drawList();a.scrollIntoView({behavior:'smooth'})}
-function closeList(){swapFrom=null;document.getElementById('all').classList.remove('open');document.getElementById('bPick').classList.remove('on')}
-function pack(k,q){const [prod,size,lab,price,mode,stt]=D.pk[k];
-  if(stt==='none')return {c:0,t:'לא נמכר באתר רמי לוי, צריך לקנות בחנות אחרת',cls:'nf'};
-  if(stt==='np')return {c:0,t:prod+', המחיר עוד לא נבדק ולא נכנס לסכום',cls:'nf'};
-  const pre=stt==='nf'?'':'';let c,t;
-  if(mode==='kg'){const w=q/1000;c=w*price;t=`${prod}, כ-${fmtW(w)} ק"ג לפי ${price.toFixed(2)} ₪ לק"ג`}
-  else if(mode==='ukg'){const n=Math.ceil(q-0.01);c=n/size*price;t=`${prod}, ${n} יח' (כ-${size} בק"ג), ${price.toFixed(2)} ₪ לק"ג`}
-  else{const n=Math.max(1,Math.ceil(q/size-0.05));c=n*price;t=`${n} × ${prod}${lab?' '+lab:''}, ${price.toFixed(2)} ₪ לאריזה`}
-  if(stt==='sz')t+=' (הגודל או מספר היחידות באריזה בהערכה)';
-  return {c,t,cls:stt==='nf'?'nf':''}}
-const fmtW=w=>w<1?(Math.round(w*100)/100):(Math.round(w*10)/10);
-function drawShop(){
-  const m={};let por=0;
-  for(const n of st.sel){const r=R[n];if(!r)continue;por+=r.p;for(const [k,q] of r.it){(m[k]=m[k]||{q:0,by:[]}).q+=q;m[k].by.push(r.name)}}
-  let all=0,buy=0,use=0,h='',none=[];
-  for(const s of D.order){
-    const ks=Object.keys(m).filter(k=>D.items[k][2]===s).sort((a,b)=>D.items[a][0].localeCompare(D.items[b][0],'he'));
-    if(!ks.length)continue;let sub=0;
-    const rows=ks.map(k=>{const [nm,u,,pr,est]=D.items[k];const uc=m[k].q*pr;use+=uc;const p=pack(k,m[k].q);if(D.pk[k][5]==='none')none.push(nm);all+=p.c;sub+=p.c;const hv=!!st.have[k];if(!hv)buy+=p.c;
-      return `<label class="it${hv?' have':''}"><input type="checkbox" data-k="${k}" ${hv?'checked':''} aria-label="יש בבית"><span><span class="n">${esc(nm)}</span> <span class="q">${esc(fmtQ(m[k].q,u))} במתכון</span></span><span class="c">${['none','np'].includes(D.pk[k][5])?'?':nis(p.c)}</span><span class="pk ${p.cls}">${esc(p.t)}</span><span class="u">בשימוש כ-${esc(nis(uc))}${est?' <span class="est">*</span>':''} · ${esc([...new Set(m[k].by)].join(', '))}</span></label>`}).join('');
-    h+=`<div class="sec"><h3>${esc(D.sec[s])}<span>${nis(sub)}</span></h3>${rows}</div>`}
-  document.getElementById('shop').innerHTML=st.sel.length?`<h2>רשימת הקניות</h2><p class="picked">מסמנים את מה שכבר יש בבית. ליד כל מוצר: מה לקנות ברמי לוי, כמה אריזות ומחיר המדף. הסכום בצד הוא מה שמשלמים בקופה על המוצר.</p>`+h+(none.length?`<p class="picked">לא בסכום בקופה, כי לא נמכר באתר: ${esc(none.join(', '))}.</p>`:''):'<h2>רשימת הקניות</h2><p>לא נבחרו מתכונים.</p>';
-  document.getElementById('tAll').textContent=Math.round(all)+' ₪';
-  document.getElementById('tBuy').textContent=Math.round(buy)+' ₪';
-  document.getElementById('tUse').textContent=Math.round(use)+' ₪';
-  document.getElementById('tPor').textContent=por;
-  const isSat=st.sel.length===SAT.length&&SAT.every(n=>st.sel.includes(n));
-  document.getElementById('lead').textContent=(isSat?'ההצעה לשבת: ':'הבחירה שלך: ')+(st.sel.length?st.sel.map(n=>R[n]?R[n].name:'').filter(Boolean).join(', ')+'.':'עוד לא נבחרו מנות.')+' מסמנים מה כבר יש בבית, והסכום לקנייה מתעדכן.';
-  document.getElementById('picked').textContent=st.sel.map(n=>R[n]?R[n].name:'').filter(Boolean).join(' · ');
+let hide = false;
+const spices = by => by.map(n => ST.SP[n]).filter(Boolean).join('; ');
+function row(k, e) {
+  const [nm, u] = D.items[k], b = e.b, h = e.have, open = ed && ed.l === 'shop' && ed.k === k;
+  const need = b.mode === 'pack' && k !== 'spice' ? ` · צריך ${unitQ(e.q, u)}` : '';
+  const sub = k === 'spice' ? esc(spices(e.by)) : esc(b.what + need) + (b.note ? `<span class="${b.warn ? 'warn' : ''}"> · ${esc(b.note)}</span>` : '');
+  return `<li class="row${h ? ' done' : ''}${mark(k)}"><label><input type="checkbox" data-k="${k}"${h ? ' checked' : ''}><span class="nm">${esc(nm)}</span><span class="q">${sub}${h && who(h.u) ? ` · ${esc(who(h.u))}` : ''}</span></label>
+  <button type="button" class="pr${b.own ? ' own' : ''}" data-price="${k}" aria-expanded="${!!open}" aria-label="מחיר ${esc(nm)}">${b.cost == null ? 'מחיר?' : (b.guess ? '~' : '') + nis(b.cost)}</button>
+  ${open ? priceForm('shop', k, nm, b.per, b.base, `<p>במנות: ${e.by.map(n => esc(title(n))).join(', ')}</p>`) : ''}</li>`;
 }
-const ST=window.RECIPE_STEPS||{S:{},SP:{}};
-const OPEN={};
-function drawRecipes(){const el=document.getElementById('recipes');const rs=st.sel.map(n=>R[n]).filter(Boolean);
-  if(!rs.length){el.innerHTML='';return}
-  el.innerHTML='<h2>המתכונים שבחרת</h2><p class="picked">לוחצים על שם המנה כדי לפתוח או לסגור את המתכון.</p>'+rs.map(r=>{
-    const ing=r.it.map(([k,q])=>{const it=D.items[k];if(!it)return '';const amt=fmtQ(q,it[1]);
-      if(k==='spice')return `<li><b>תבלינים</b> (${esc(amt)}): ${esc(ST.SP[r.n]||'לפי הטעם')}</li>`;
-      return `<li><b>${esc(it[0])}</b> · ${esc(amt)}</li>`}).join('');
-    const steps=(ST.S[r.n]||[]).map(s=>`<li>${esc(s)}</li>`).join('');
-    return `<details class="rc" data-rn="${r.n}"${OPEN[r.n]?' open':''}><summary><span class="rt">${r.n}. ${esc(r.name)}</span><span class="rm">${r.p} מנות · ${esc(r.store)}</span></summary><div class="rb"><h4>מצרכים</h4><ul>${ing}</ul><h4>אופן ההכנה</h4><ol>${steps||'<li>אין עדיין שלבים לעמוד הזה.</li>'}</ol></div></details>`}).join('')}
-document.getElementById('recipes').addEventListener('toggle',e=>{const d=e.target;if(d.dataset&&d.dataset.rn){if(d.open)OPEN[d.dataset.rn]=1;else delete OPEN[d.dataset.rn]}},true);
-function all(){drawSat();if(document.getElementById('all').classList.contains('open'))drawList();drawShop();drawRecipes()}
-document.addEventListener('change',e=>{const t=e.target;if(t.dataset.n){const n=+t.dataset.n;st.sel=t.checked?[...new Set([...st.sel,n])]:st.sel.filter(x=>x!==n);save();all()}else if(t.dataset.k){if(t.checked)st.have[t.dataset.k]=1;else delete st.have[t.dataset.k];save();drawShop()}});
-document.getElementById('bPick').onclick=()=>{if(document.getElementById('all').classList.contains('open')&&!swapFrom){closeList();return}swapFrom=null;openList()};
-document.addEventListener('click',e=>{const b=e.target.closest('[data-swap],[data-rm],[data-to],#swapCancel,#bAdd');if(!b)return;
-  if(b.id==='swapCancel'){closeList();document.getElementById('satBox').scrollIntoView({behavior:'smooth'});return}
-  if(b.id==='bAdd'){swapFrom=null;openList();return}
-  if(b.dataset.rm){const n=+b.dataset.rm;st.sel=st.sel.filter(x=>x!==n);save();all();return}
-  if(b.dataset.swap){swapFrom=+b.dataset.swap;openList();return}
-  if(b.dataset.to){const to=+b.dataset.to;const i=st.sel.indexOf(swapFrom);if(i>=0)st.sel[i]=to;else st.sel.push(to);st.sel=[...new Set(st.sel)];save();closeList();all();document.getElementById('satBox').scrollIntoView({behavior:'smooth'})}});
-document.getElementById('bSat').onclick=()=>{st.sel=SAT.slice();save();closeList();all();document.getElementById('satBox').scrollIntoView({behavior:'smooth'})};
-document.getElementById('bClear').onclick=()=>{st.have={};save();drawShop()};
-document.getElementById('search').addEventListener('input',drawList);
-let X=[];try{X=JSON.parse(localStorage.getItem('mp-extra')||'[]');if(!Array.isArray(X))X=[]}catch(e){X=[]}
-const xsave=()=>{try{localStorage.setItem('mp-extra',JSON.stringify(X))}catch(e){}};
-function drawX(){const el=document.getElementById('xl');el.innerHTML=X.length?X.map((x,i)=>`<div class="xi${x.d?' have':''}"><input type="checkbox" data-x="${i}" ${x.d?'checked':''} aria-label="נקנה"><span class="n">${esc(x.t)}</span><button type="button" class="del" data-xd="${i}" aria-label="מחיקה">×</button></div>`).join(''):'<p class="picked">עוד אין פריטים.</p>'}
-document.getElementById('xf').addEventListener('submit',e=>{e.preventDefault();const i=document.getElementById('xi');const t=i.value.trim();if(!t)return;X.push({t,d:0});i.value='';xsave();drawX();i.focus()});
-document.getElementById('xl').addEventListener('change',e=>{const i=e.target.dataset.x;if(i===undefined)return;e.stopPropagation();X[+i].d=e.target.checked?1:0;xsave();drawX()});
-document.getElementById('xl').addEventListener('click',e=>{const b=e.target.closest('[data-xd]');if(!b)return;X.splice(+b.dataset.xd,1);xsave();drawX()});
-drawX();
-all();
+start(() => {
+  const { m, sum } = basket(), st = storeOf('shop'), keys = Object.keys(m);
+  $('head').innerHTML = `${storeSelect('shop')}<p class="left"><b class="roll" data-roll="shop">${Math.round(sum.left)} ₪</b><span>${sum.todo ? 'עוד ' + sum.todo + ' פריטים' : 'הכול סומן'}</span></p>`;
+  $('nst').innerHTML = storeForm('shop');
+  const done = sum.items - sum.todo;
+  $('lead').innerHTML = keys.length ? `${st === 'rl' ? 'לחיצה על מחיר מעדכנת אותו.' : `מחיר עם ~ הוא הערכה לפי רמי לוי. לחיצה עליו שומרת את המחיר ב${esc(stores()[st])} גם לפעם הבאה.`}${done ? ` <button type="button" class="tx" id="hide">${hide ? 'להציג את מה שסומן' : 'להסתיר את מה שסומן'} (${done})</button>` : ''}` : '';
+  $('list').innerHTML = keys.length ? D.order.map(s => {
+    const all = keys.filter(k => D.items[k][2] === s), ks = all.filter(k => !hide || !m[k].have).sort((a, b) => D.items[a][0].localeCompare(D.items[b][0], 'he'));
+    return ks.length ? `<section><h2>${esc(D.sec[s])}${all.every(k => m[k].have) ? star(all.includes(fx.just) || all.includes(fx.theirs)) : ''}</h2><ul class="rows">${ks.map(k => row(k, m[k])).join('')}</ul></section>` : '';
+  }).join('') + (hide && !sum.todo ? '<p class="none">הכול סומן.</p>' : '') : '<p class="none">אין מנות לשבוע הזה, אז אין מה לקנות. <a href="./">לבחירת מנות</a></p>';
+  $('till').innerHTML = keys.length ? till('shop', sum.all, 'ניקוי הסימונים לקנייה הבאה') : '';
+  $('foot').innerHTML = keys.length ? `כל הסל: ${Math.round(sum.all)} ₪ על אריזות שלמות. ` : '';
+});
+document.addEventListener('change', e => { const k = e.target.dataset.k; if (!k || e.target.type !== 'checkbox') return; fx.just = k; K.commit([[['have', k], e.target.checked ? K.stamp({}) : null]], [e.target.checked ? 'have+' : 'have-', k]); });
+document.addEventListener('click', e => {
+  if (e.target.id === 'hide') { hide = !hide; draw(); }
+  const b = e.target.closest('[data-price]'); if (b) openPrice('shop', b.dataset.price, D.items[b.dataset.price][0]);
+});
 }
 </script>
+<i id="end" hidden></i>
 </body>
 </html>
