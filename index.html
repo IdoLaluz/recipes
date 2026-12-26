@@ -71,12 +71,13 @@ function plan() {
   }
   return { out, q };
 }
+const list = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' ו' + a.at(-1);
 function note(x) {
   const late = x.k.days != null ? x.on.filter(d => d > x.k.days) : [];
   if (!x.on.length) return x.k.frz ? 'לא נכנסה לחמשת הימים. אפשר להקפיא לשבוע הבא.' : 'לא נכנסה לחמשת הימים.';
-  const ds = late.map(d => 'יום ' + FULL[d - 1]).join(' ו');
+  const ds = list(late.map(d => 'יום ' + FULL[d - 1]));
   if (late.length) return x.k.frz ? `נשמרת ${x.k.days} ימים, אז את המנה של ${ds} מקפיאים בשבת.` : `נשמרת רק ${x.k.days} ימים ולא מתאימה להקפאה, אז ${ds} לא מכוסה.`;
-  return x.k.t;
+  return x.k.days == null && !x.k.frz ? 'המתכון המקורי לא אומר כמה ימים זה נשמר' : x.k.t;
 }
 let was = null; try { was = JSON.parse(sessionStorage.getItem('mp-days')); } catch (e) {}
 let sig = null;
@@ -88,7 +89,7 @@ start(() => {
   }).join('');
   was = out.map(o => o ? o.n : 0); try { sessionStorage.setItem('mp-days', JSON.stringify(was)); } catch (e) {}
   $('dishes').innerHTML = q.map(x => `<article class="dish" style="view-transition-name:dish-${x.n}"><a href="book.html#r${x.n}" data-n="${x.n}"><div class="ph"><img src="${B[x.n].img}" alt=""></div><h2>${esc(title(x.n))}</h2></a>
-    <p><b>${x.on.length ? x.on.map(d => FULL[d - 1]).join(' ו') : 'בלי יום'}</b>· ${esc(note(x))}</p>
+    <p><b>${x.on.length ? list(x.on.map(d => FULL[d - 1])) : 'בלי יום'}</b>· ${esc(note(x))}</p>
     <div class="do"><a href="book.html#swap${x.n}">החלפה</a><button type="button" class="tx" data-rm="${x.n}">הסרה</button></div></article>`).join('')
     || '<p class="none">עוד אין מנות לשבוע הזה. בוחרים מתוך המתכונים, והקניות מתעדכנות לבד.</p>';
   const isSug = cur.length === sug.length && sug.every(n => cur.includes(n));
