@@ -140,7 +140,7 @@ function priceForm(l, k, label, per, base, info) {
   return `<form class="price" data-k="${esc(k)}"><label for="prI">מחיר ב${esc(stores()[st])}, ${esc(per)}</label><span class="amt"><input id="prI" inputmode="decimal" autocomplete="off" value="${esc(ed.v)}" placeholder="${base == null ? '' : base}"> ₪</span><button class="go">שמירה</button>
   ${o ? `<button type="button" class="tx" data-reset>${base == null ? 'למחוק את המחיר' : 'לחזור ל-' + base + ' ₪ של רמי לוי'}</button>` : ''}${info || ''}</form>`;
 }
-function openPrice(l, k, label, row) { const o = own(storeOf(l), k); ed = ed && ed.k === k ? null : { l, k, label, row, v: o ? String(o.p) : '' }; draw(); if (ed) { $('prI').focus(); $('prI').select(); } }
+function openPrice(l, k, label, row) { const o = own(storeOf(l), k); ed = ed && ed.k === k ? null : { l, k, label, row, v: o ? String(o.p) : '' }; draw(); if (ed) { $('prI').focus({ preventScroll: true }); $('prI').select(); document.querySelector('form.price').scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' }); } }
 document.addEventListener('input', e => { if (e.target.id === 'prI' && ed) ed.v = e.target.value; });
 document.addEventListener('submit', e => {
   if (!e.target.classList.contains('price')) return; e.preventDefault();

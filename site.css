@@ -87,6 +87,7 @@ input:not([type=checkbox]),select{min-height:48px;border:2px solid var(--ink);ba
 .pr.own{color:var(--ink);font-weight:700}
 .done .nm{color:var(--mut);text-decoration:line-through;font-weight:400}
 .price{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 0;background:var(--wash);padding:12px 14px 6px;margin-bottom:10px}
+.price{scroll-margin:90px 0 calc(var(--tab) + env(safe-area-inset-bottom) + 16px)}
 .price label{display:block;grid-column:1/-1;min-height:0;padding:0;font-weight:600}
 .amt{display:flex;align-items:center;border:2px solid var(--ink);background:#fff;padding-inline-end:12px;font-size:20px}
 .amt input{border:0;font-size:22px;font-weight:700;min-height:48px;outline-offset:4px}
