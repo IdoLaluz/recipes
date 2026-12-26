@@ -32,7 +32,7 @@
 <link rel="preload" href="fonts/karantina-hebrew.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/karantina-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="expect" href="#end" blocking="render">
-<link rel="stylesheet" href="site.css?v=202612262331">
+<link rel="stylesheet" href="site.css?v=202612262332">
 </head>
 <body data-page="book">
 <div id="lv"><header class="top"><div class="w"><h1>מתכונים</h1><p class="big">74</p></div></header>
@@ -43,13 +43,13 @@
 </div>
 <main id="rv" hidden></main>
 <nav id="tabs" class="tabs" aria-label="ניווט"></nav>
-<script src="data.js?v=202612262331"></script>
-<script src="book-data.js?v=202612262331"></script>
-<script src="recipe-steps.js?v=202612262331"></script>
-<script src="week.js?v=202612262331"></script>
-<script src="firebase-config.js?v=202612262331"></script>
-<script src="shared.js?v=202612262331"></script>
-<script src="app.js?v=202612262331"></script>
+<script src="data.js?v=202612262332"></script>
+<script src="book-data.js?v=202612262332"></script>
+<script src="recipe-steps.js?v=202612262332"></script>
+<script src="week.js?v=202612262332"></script>
+<script src="firebase-config.js?v=202612262332"></script>
+<script src="shared.js?v=202612262332"></script>
+<script src="app.js?v=202612262332"></script>
 <script>
 {
 const CH=[['poultry','עוף והודו','מעוף טחון ועד ירכיים בתנור. רוב המנות כאן מהמטבח היפני, התאילנדי והמקסיקני.'],
@@ -108,7 +108,7 @@ start(() => { if (!ready) return; const s = Object.keys(K.state.dishes).join(); 
 ready = true; sig = Object.keys(K.state.dishes).join();
 document.addEventListener('click', e => {
   const c = e.target.closest('[data-c]'); if (c) { chap = c.dataset.c; drawList(); return; }
-  const t = e.target.closest('[data-to]'); if (t) { e.preventDefault(); swapDish(swap, +t.dataset.to); location.href = './'; return; }
+  const t = e.target.closest('[data-to]'); if (t) { e.preventDefault(); t.querySelector('.ph').style.viewTransitionName = 'dish-' + t.dataset.to; swapDish(swap, +t.dataset.to); location.href = './'; return; }
   const w = e.target.closest('[data-w]'); if (w) { const n = +w.dataset.w; inWeek(n) ? dropDish(n) : addDish(n); return; }
   const s = e.target.closest('[data-step]'); if (s) { const j = +s.dataset.step, set = doneSteps[cur]; set.has(j) ? set.delete(j) : set.add(j); s.setAttribute('aria-pressed', set.has(j)); }
 });
