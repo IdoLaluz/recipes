@@ -31,7 +31,7 @@
 <title>המטבח של עידו ואופיר</title>
 <link rel="preload" href="fonts/karantina-hebrew.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="expect" href="#end" blocking="render">
-<link rel="stylesheet" href="site.css?v=202612262335">
+<link rel="stylesheet" href="site.css?v=202612262343">
 </head>
 <body data-page="week">
 <script>try{if(!sessionStorage.getItem('mp-open')&&!location.hash){document.documentElement.classList.add('first');sessionStorage.setItem('mp-open','1')}}catch(e){}</script>
@@ -44,19 +44,19 @@
 <div id="dishes" class="dishes"></div>
 <p class="more"><a class="line" href="book.html">הוספת מנה</a><button type="button" class="tx" id="back" hidden></button></p></div>
 </main>
+<footer class="by" dir="ltr" lang="en">by Ido Laluz</footer>
 <nav id="tabs" class="tabs" aria-label="ניווט"></nav>
-<script src="data.js?v=202612262335"></script>
-<script src="book-data.js?v=202612262335"></script>
-<script src="recipe-steps.js?v=202612262335"></script>
-<script src="week.js?v=202612262335"></script>
-<script src="firebase-config.js?v=202612262335"></script>
-<script src="shared.js?v=202612262335"></script>
-<script src="app.js?v=202612262335"></script>
+<script src="data.js?v=202612262343"></script>
+<script src="book-data.js?v=202612262343"></script>
+<script src="recipe-steps.js?v=202612262343"></script>
+<script src="week.js?v=202612262343"></script>
+<script src="firebase-config.js?v=202612262343"></script>
+<script src="shared.js?v=202612262343"></script>
+<script src="app.js?v=202612262343"></script>
 <script>
 {
 const NAMES = ['א', 'ב', 'ג', 'ד', 'ה'], FULL = ['ראשון', 'שני', 'שלישי', 'רביעי', 'חמישי'];
-const [yy, mm, dd] = window.KITCHEN_WEEK.id.split('-').map(Number);
-const day = i => new Date(yy, mm - 1, dd + 1 + i), dm = d => d.getDate() + '.' + (d.getMonth() + 1);
+const day = i => dayOf(window.KITCHEN_WEEK.id, i + 1);
 $('range').textContent = dm(day(0)) + ' עד ' + dm(day(4));
 // 4 portions feed two people for two days; the dish that keeps for less time is eaten first.
 function plan() {

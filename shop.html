@@ -31,7 +31,7 @@
 <title>רשימת קניות</title>
 <link rel="preload" href="fonts/karantina-hebrew.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="expect" href="#end" blocking="render">
-<link rel="stylesheet" href="site.css?v=202612262335">
+<link rel="stylesheet" href="site.css?v=202612262343">
 </head>
 <body data-page="shop">
 <header class="top"><div class="w"><h1>קניות</h1></div></header>
@@ -44,14 +44,15 @@
 <div id="till"></div>
 <p class="foot"><span id="foot"></span>מחירי הבסיס הם מחירי מדף באתר רמי לוי, 11 עד 23 בדצמבר. בשר, דגים, ירקות ופירות מחושבים לפי המשקל במתכון.</p>
 </main>
+<footer class="by" dir="ltr" lang="en">by Ido Laluz</footer>
 <nav id="tabs" class="tabs" aria-label="ניווט"></nav>
-<script src="data.js?v=202612262335"></script>
-<script src="book-data.js?v=202612262335"></script>
-<script src="recipe-steps.js?v=202612262335"></script>
-<script src="week.js?v=202612262335"></script>
-<script src="firebase-config.js?v=202612262335"></script>
-<script src="shared.js?v=202612262335"></script>
-<script src="app.js?v=202612262335"></script>
+<script src="data.js?v=202612262343"></script>
+<script src="book-data.js?v=202612262343"></script>
+<script src="recipe-steps.js?v=202612262343"></script>
+<script src="week.js?v=202612262343"></script>
+<script src="firebase-config.js?v=202612262343"></script>
+<script src="shared.js?v=202612262343"></script>
+<script src="app.js?v=202612262343"></script>
 <script>
 {
 let hide = false;
@@ -74,7 +75,7 @@ start(() => {
     const all = keys.filter(k => D.items[k][2] === s), ks = all.filter(k => !hide || !m[k].have).sort((a, b) => D.items[a][0].localeCompare(D.items[b][0], 'he'));
     return ks.length ? `<section><h2>${esc(D.sec[s])}${all.every(k => m[k].have) ? star(all.includes(fx.just) || all.includes(fx.theirs)) : ''}</h2><ul class="rows">${ks.map(k => row(k, m[k])).join('')}</ul></section>` : '';
   }).join('') + (hide && !sum.todo ? '<p class="none">הכול סומן.</p>' : '') : '<p class="none">אין מנות לשבוע הזה, אז אין מה לקנות. <a href="./">לבחירת מנות</a></p>';
-  $('till').innerHTML = keys.length ? till('shop', sum.all, 'ניקוי הסימונים לקנייה הבאה') : '';
+  $('till').innerHTML = keys.length ? till('shop', sum.all, done) : '';
   $('foot').innerHTML = keys.length ? `כל הסל: ${Math.round(sum.all)} ₪ על אריזות שלמות. ` : '';
 });
 document.addEventListener('change', e => { const k = e.target.dataset.k; if (!k || e.target.type !== 'checkbox') return; fx.just = k; K.commit([[['have', k], e.target.checked ? K.stamp({}) : null]], [e.target.checked ? 'have+' : 'have-', k]); });

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=2">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=2">
+<link rel="manifest" href="manifest.webmanifest?v=2">
+<meta name="apple-mobile-web-app-title" content="המטבח">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#2f5c3c">
+<meta name="description" content="כל שבוע שעבר: מה בישלנו, מה קנינו, איפה ומי שילם.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="המטבח">
+<meta property="og:locale" content="he_IL">
+<meta property="og:title" content="היסטוריית קניות">
+<meta property="og:description" content="כל שבוע שעבר: מה בישלנו, מה קנינו, איפה ומי שילם.">
+<meta property="og:url" content="https://idolaluz.github.io/recipes/history.html">
+<meta property="og:image" content="https://idolaluz.github.io/recipes/icons/og-image.png?v=1">
+<meta property="og:image:secure_url" content="https://idolaluz.github.io/recipes/icons/og-image.png?v=1">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="מזלג על רקע ירוק והמילה המטבח">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="היסטוריית קניות">
+<meta name="twitter:description" content="כל שבוע שעבר: מה בישלנו, מה קנינו, איפה ומי שילם.">
+<meta name="twitter:image" content="https://idolaluz.github.io/recipes/icons/og-image.png?v=1">
+<title>היסטוריית קניות</title>
+<link rel="preload" href="fonts/karantina-hebrew.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="expect" href="#end" blocking="render">
+<link rel="stylesheet" href="site.css?v=202612262343">
+</head>
+<body data-page="past">
+<header class="top"><div class="w"><h1>היסטוריה</h1></div></header>
+<div id="sync" class="sync" hidden></div>
+<main class="w">
+<div id="list" class="hist"></div>
+<p><button type="button" class="line" id="more" hidden>להציג עוד</button></p>
+</main>
+<footer class="by" dir="ltr" lang="en">by Ido Laluz</footer>
+<nav id="tabs" class="tabs" aria-label="ניווט"></nav>
+<script src="data.js?v=202612262343"></script>
+<script src="book-data.js?v=202612262343"></script>
+<script src="recipe-steps.js?v=202612262343"></script>
+<script src="week.js?v=202612262343"></script>
+<script src="firebase-config.js?v=202612262343"></script>
+<script src="shared.js?v=202612262343"></script>
+<script src="app.js?v=202612262343"></script>
+<script>
+{
+const open = new Set(); let max = 60, del = null;
+const NAME = { shop: 'קניות לשבוע', home: 'השלמות לבית' };
+const total = x => x.i.reduce((a, y) => a + (y.d && y.c ? y.c : 0), 0);
+const line = y => `<li><span>${esc(y.n)}${y.q ? ` <small>${esc(y.q)}</small>` : ''}</span><b>${y.c == null ? '' : (y.g ? '~' : '') + nis(y.c)}</b></li>`;
+function slip(id, x) {
+  const got = x.i.filter(y => y.d), not = x.i.filter(y => !y.d), sum = total(x);
+  return `<div class="slip"><ul>${got.map(line).join('')}</ul>
+    ${sum ? `<p class="end"><span>לפי המחירים ברשימה</span><b>${nis(sum)}</b></p>` : ''}${x.a != null ? `<p class="end paid"><span>שולם בקופה</span><b>${nis(x.a)}</b></p>` : ''}
+    ${not.length ? `<p class="not">לא סומנו: ${esc(not.map(y => y.n).join(', '))}</p>` : ''}
+    <button type="button" class="tx bad" data-del="${esc(id)}">${del === id ? 'לחיצה נוספת תמחק' : 'למחוק מההיסטוריה'}</button></div>`;
+}
+start(() => {
+  const all = Object.entries(K.state.past).sort((a, b) => b[1].t - a[1].t), weeks = {};
+  for (const e of all) (weeks[e[1].w] = weeks[e[1].w] || []).push(e);
+  $('list').innerHTML = Object.keys(weeks).sort().reverse().map(w => {
+    const es = weeks[w], ds = [...new Set(es.flatMap(([, x]) => x.d))].filter(n => B[n]), sum = es.reduce((a, [, x]) => a + (x.a ?? total(x)), 0), sure = es.every(([, x]) => x.a != null);
+    return `<section><header><h2>שבוע <span>${dm(dayOf(w, 1))}</span> עד <span>${dm(dayOf(w, 5))}</span></h2><p>${sure ? '' : '~'}${nis(sum)}</p></header>
+    ${ds.length ? `<div class="ate">${ds.map(n => `<a href="book.html#r${n}"><span class="ph"><img src="${B[n].img}" alt="" loading="lazy"></span><b>${esc(title(n))}</b></a>`).join('')}</div>` : ''}
+    ${es.map(([id, x]) => `<div class="buy${mark(id)}"><button type="button" data-id="${esc(id)}" aria-expanded="${open.has(id)}"><span class="nm">${NAME[x.l]}</span><span class="q">${esc([x.sn, who(x.u), dm(new Date(x.t))].filter(Boolean).join(' · '))}</span><b>${x.a != null ? nis(x.a) : '~' + nis(total(x))}</b></button>${open.has(id) ? slip(id, x) : ''}</div>`).join('')}</section>`;
+  }).join('') || `<p class="none">${K.status === 'off' || K.status === 'out' ? 'אחרי הכניסה לרשימה המשותפת, כל קנייה ששילמתם עליה תופיע כאן.' : 'עוד אין קניות שמורות. בסוף קנייה מסמנים מי שילם ושומרים, והיא מופיעה כאן.'}</p>`;
+  $('more').hidden = all.length < max;
+});
+K.history(max);
+document.addEventListener('click', e => {
+  if (e.target.id === 'more') { max += 60; K.history(max); return; }
+  const d = e.target.closest('[data-del]');
+  if (d) { const id = d.dataset.del; if (del !== id) { del = id; draw(); setTimeout(() => { if (del === id) { del = null; draw(); } }, 4000); return; }
+    del = null; open.delete(id); const p = K.state.shop.paid;
+    K.commit([[['past', id], null], ...(p && p.h === id ? [[['shop', 'paid'], null]] : [])], ['past-']); return; }
+  const b = e.target.closest('[data-id]'); if (!b) return; const id = b.dataset.id;
+  if (open.has(id)) open.delete(id); else { open.add(id); fx.just = id; } draw();
+});
+}
+</script>
+<i id="end" hidden></i>
+</body>
+</html>

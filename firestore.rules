@@ -1,9 +1,14 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
+    function ours() {
+      return request.auth != null && request.auth.uid in ['UID_1', 'UID_2'];
+    }
     match /kitchen/main {
-      allow read, create, update: if request.auth != null
-        && request.auth.uid in ['UID_1', 'UID_2'];
+      allow read, create, update: if ours();
+      match /past/{id} {
+        allow read, write: if ours();
+      }
     }
   }
 }

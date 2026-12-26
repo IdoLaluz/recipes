@@ -12,7 +12,7 @@ const when = t => { const d = new Date(t), n = new Date(); return d.toDateString
 const who = u => (u && K.state.people[u]) || '';
 
 /* dishes */
-const dishes = () => Object.entries(K.state.dishes).filter(([n]) => R[n]).sort((a, b) => a[1].o - b[1].o).map(([n]) => +n);
+const dishes = (s = K.state) => Object.entries(s.dishes).filter(([n]) => R[n]).sort((a, b) => a[1].o - b[1].o).map(([n]) => +n);
 function keepInfo(n) {
   const t = (B[n] && B[n].keep) || R[n].store || '';
   const m = t.match(/(\d+)(?:\s*(?:-|עד)\s*\d+)?\s*ימים/);
@@ -24,13 +24,13 @@ const swapDish = (from, to) => K.commit([[['dishes', String(from)], null], [['di
 
 /* prices: the site's price is Rami Levy's; a price typed by hand is kept per store */
 const BASE_STORES = { rl: 'רמי לוי', sh: 'שופרסל', oa: 'אושר עד' };
-const stores = () => ({ ...BASE_STORES, ...Object.fromEntries(Object.entries(K.state.stores).map(([k, v]) => [k, v.n])) });
-const storeOf = l => stores()[K.state[l].s] ? K.state[l].s : 'rl';
-const own = (st, k) => (K.state.prices[st] || {})[k];
+const stores = (s = K.state) => ({ ...BASE_STORES, ...Object.fromEntries(Object.entries(s.stores).map(([k, v]) => [k, v.n])) });
+const storeOf = (l, s = K.state) => stores(s)[s[l].s] ? s[l].s : 'rl';
+const own = (st, k, s = K.state) => (s.prices[st] || {})[k];
 const homeKey = t => '~' + t.trim().replace(/\s+/g, ' ').slice(0, 60);
 const setPrice = (st, k, p, label) => K.commit([[['prices', st, k], p === null ? null : K.stamp({ p })]], [p === null ? 'price-' : 'price', label, st, p]);
-function buy(k, q, st) {
-  const [prod, size, lab, base, mode, stt] = D.pk[k], name = D.items[k][0], o = own(st, k);
+function buy(k, q, st, s) {
+  const [prod, size, lab, base, mode, stt] = D.pk[k], name = D.items[k][0], o = own(st, k, s);
   const p = o ? o.p : base;
   let n, what;
   if (mode === 'kg') { n = q / 1000; what = unitQ(q, 'גרם'); }
@@ -43,19 +43,19 @@ function buy(k, q, st) {
   return { cost: p == null ? null : n * p, own: !!o, guess: !o && st !== 'rl', base, p, what, note, warn: !!note && (st !== 'rl' || stt === 'none' || stt === 'nf'), per: mode === 'pack' ? 'לאריזה' + (lab ? ', ' + lab : '') : 'לק"ג', mode };
 }
 const unitQ = (q, u) => u === 'גרם' && q >= 1000 ? round(q / 1000) + ' ק"ג' : u === 'מ"ל' && q >= 1000 ? round(q / 1000) + ' ליטר' : (round(q) === 0.5 ? 'חצי' : round(q)) + ' ' + u;
-function basket() {
+function basket(s = K.state) {
   const m = {};
-  for (const n of dishes()) for (const [k, q] of R[n].it) { const e = m[k] = m[k] || { q: 0, by: [] }; e.q += q; if (!e.by.includes(n)) e.by.push(n); }
-  const st = storeOf('shop'), sum = { left: 0, all: 0, items: 0, todo: 0 };
-  for (const k in m) { const b = m[k].b = buy(k, m[k].q, st); m[k].have = K.state.have[k]; sum.items++; sum.all += b.cost || 0; if (!m[k].have) { sum.todo++; sum.left += b.cost || 0; } }
+  for (const n of dishes(s)) for (const [k, q] of R[n].it) { const e = m[k] = m[k] || { q: 0, by: [] }; e.q += q; if (!e.by.includes(n)) e.by.push(n); }
+  const st = storeOf('shop', s), sum = { left: 0, all: 0, items: 0, todo: 0 };
+  for (const k in m) { const b = m[k].b = buy(k, m[k].q, st, s); m[k].have = s.have[k]; sum.items++; sum.all += b.cost || 0; if (!m[k].have) { sum.todo++; sum.left += b.cost || 0; } }
   return { m, sum };
 }
-const extras = () => Object.entries(K.state.extra).map(([id, x]) => ({ id, ...x })).sort((a, b) => a.o - b.o);
+const extras = (s = K.state) => Object.entries(s.extra).map(([id, x]) => ({ id, ...x })).sort((a, b) => a.o - b.o);
 
 /* tab bar */
 function drawTabs() {
   const page = document.body.dataset.page, b = basket().sum.todo, h = extras().filter(x => !x.d).length;
-  const T = [['week', './', 'השבוע', 0], ['shop', 'shop.html', 'קניות', dishes().length ? b : 0], ['home', 'home.html', 'לבית', h], ['book', 'book.html', 'מתכונים', 0]];
+  const T = [['week', './', 'השבוע', 0], ['shop', 'shop.html', 'קניות', dishes().length ? b : 0], ['home', 'home.html', 'לבית', h], ['book', 'book.html', 'מתכונים', 0], ['past', 'history.html', 'היסטוריה', 0]];
   $('tabs').innerHTML = T.map(([p, href, t, n]) => `<a href="${href}"${p === page ? ' aria-current="page"' : ''}>${t}${n ? ` <b class="roll" data-roll="tab-${p}">${n}</b>` : ''}</a>`).join('');
 }
 
@@ -69,6 +69,7 @@ function actText(a) {
     case 'x+': return 'נוסף לבית: ' + a[1]; case 'x-': return 'נמחק מהבית: ' + a[1]; case 'xd+': return 'סימון: ' + a[1]; case 'xd-': return 'ביטול סימון: ' + a[1]; case 'xclear': return 'הרשימה לבית נוקתה ממה שנקנה';
     case 'price': return 'מחיר חדש: ' + a[1]; case 'price-': return 'המחיר של ' + a[1] + ' חזר למקור';
     case 'store': return 'קונים ב' + (stores()[a[1]] || 'חנות אחרת'); case 'paid': return 'סומן מי שילם'; case 'paid-': return 'סימון התשלום ירד';
+    case 'saved': return 'נשמרה קנייה ב' + a[1]; case 'fix': return 'הקנייה נפתחה לתיקון'; case 'new': return 'קנייה חדשה'; case 'past-': return 'נמחקה קנייה מההיסטוריה';
     case 'name': return 'הצטרפות לרשימה'; case 'start': return 'הרשימה המשותפת נפתחה';
   } return '';
 }
@@ -149,20 +150,52 @@ document.addEventListener('submit', e => {
 });
 document.addEventListener('click', e => { if (e.target.closest('[data-reset]')) { const x = ed; ed = null; setPrice(storeOf(x.l), x.k, null, x.label); } });
 
-/* checkout: who paid and how much */
+/* a finished purchase, copied with the prices of that day so later edits do not reach it */
+const DAY = 864e5, iso = d => d.getFullYear() + '-' + two(d.getMonth() + 1) + '-' + two(d.getDate());
+const dayOf = (w, i) => { const [y, m, d] = w.split('-').map(Number); return new Date(y, m - 1, d + i); };
+const dm = d => d.getDate() + '.' + (d.getMonth() + 1);
+// The week on the page, unless the payment is far from it. Then the week that starts on the Saturday before.
+function weekOf(t, wk) {
+  if (wk && Math.abs(t - dayOf(wk, 0)) <= 7 * DAY) return wk;
+  const d = new Date(t); d.setDate(d.getDate() - (d.getDay() + 1) % 7); return iso(d);
+}
+function snap(l, s) {
+  const p = s[l].paid, st = storeOf(l, s), out = { l, u: p.u, a: p.a ?? null, t: p.t, sn: stores(s)[st], w: weekOf(p.t, s.wk), d: l === 'shop' ? dishes(s) : [], i: [] };
+  if (l === 'shop') {
+    const { m } = basket(s), none = !Object.values(m).some(e => e.have);
+    for (const x of D.order) for (const k in m) if (D.items[k][2] === x) out.i.push({ n: D.items[k][0], q: k === 'spice' ? '' : m[k].b.what, c: m[k].b.cost == null ? null : round(m[k].b.cost), g: m[k].b.own ? 0 : 1, d: none || m[k].have ? 1 : 0 });
+  } else for (const x of extras(s)) if (x.d) { const o = own(st, homeKey(x.n), s); out.i.push({ n: x.n, q: '', c: o ? o.p : null, g: 0, d: 1 }); }
+  return out;
+}
+
+/* checkout: who paid and how much, then into the history */
 const draft = { shop: '', home: '' };
 let sure = null;
-function till(l, guess, clearText) {
-  const p = K.state[l].paid, ppl = Object.entries(K.state.people), past = Object.values(K.state.past).filter(x => x.l === l).sort((a, b) => b.t - a.t).slice(0, 10);
-  const val = p && p.a != null ? p.a : draft[l];
-  const pay = K.status === 'off' ? '' : !ppl.length ? '<p>אחרי הכניסה לרשימה המשותפת אפשר לסמן כאן מי שילם.</p>' :
+const sureText = () => K.status === 'live' ? 'לחיצה נוספת תנקה לשניכם' : 'לחיצה נוספת תנקה';
+function till(l, guess, ticked) {
+  const p = K.state[l].paid, ppl = Object.entries(K.state.people), val = p && p.a != null ? p.a : draft[l];
+  if (p && p.h) return `<section class="till"><h2>שולם</h2><p class="was"><b>${esc(who(p.u))}</b> · ${esc(stores()[p.s] || '')}${p.a != null ? ' · ' + nis(p.a) : ''}</p>
+    <a class="line" href="history.html">לראות בהיסטוריה</a><div class="do"><button type="button" class="tx" data-fix="${l}">לתקן</button><button type="button" class="tx" data-clear="${l}">${sure === l ? sureText() : 'להתחיל קנייה חדשה'}</button></div></section>`;
+  const pay = K.status === 'off' ? '' : !ppl.length ? '<p>אחרי הכניסה לרשימה המשותפת אפשר לסמן כאן מי שילם, והקנייה נשמרת בהיסטוריה.</p>' :
     `<div class="who" role="group" aria-label="מי שילם">${ppl.map(([u, n]) => `<button type="button" data-pay="${esc(u)}" data-l="${l}" aria-pressed="${!!p && p.u === u}">${esc(n)}</button>`).join('')}</div>
      <label class="sum">כמה שולם <span class="amt"><input data-sum="${l}" inputmode="decimal" autocomplete="off" value="${esc(val)}" placeholder="${guess ? Math.round(guess) : ''}"> ₪</span></label>
      ${ppl.length < 2 ? '<p>השם השני יופיע כאן אחרי הכניסה הראשונה שלו.</p>' : ''}`;
-  const row = x => `<li><span>${when(x.t)}</span><span>${esc(stores()[x.s] || '')}</span><span>${esc(who(x.u))}</span><b>${x.a != null ? nis(x.a) : ''}</b></li>`;
-  return `<section class="till"><h2>${pay ? 'מי שילם?' : 'סיום הקנייה'}</h2>${pay}<button type="button" class="line" data-clear="${l}">${sure === l ? (K.status === 'live' ? 'לחיצה נוספת תנקה לשניכם' : 'לחיצה נוספת תנקה') : clearText}</button>
-  ${past.length ? `<details><summary>קניות קודמות</summary><ul>${past.map(row).join('')}</ul></details>` : ''}</section>`;
+  const save = !p || !pay ? '' : l === 'home' && !ticked ? '<p>מסמנים ברשימה מה נקנה, ואז שומרים.</p>' : `<button type="button" class="go" data-save="${l}">שמירה בהיסטוריה</button>`;
+  return `<section class="till"><h2>${pay ? 'מי שילם?' : 'סיום הקנייה'}</h2>${pay}${save}${ticked && !p ? `<button type="button" class="tx" data-clear="${l}">${sure === l ? sureText() : l === 'shop' ? 'ניקוי הסימונים בלי לשמור' : 'להוריד מהרשימה את מה שסומן, בלי לשמור'}</button>` : ''}</section>`;
 }
+const doneItems = () => extras().filter(x => x.d).map(x => [['extra', x.id], null]);
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-save],[data-fix]'); if (!b) return;
+  if (b.dataset.fix) { const l = b.dataset.fix, p = K.state[l].paid; if (p && p.h) K.commit([[['past', p.h], null], [[l, 'paid', 'h'], null]], ['fix']); return; }
+  const l = b.dataset.save, p = K.state[l].paid; if (!p) return;
+  const id = K.pastId(l, p), typed = document.querySelector(`[data-sum="${l}"]`), a = typed ? parsePrice(typed.value) : p.a ?? null;
+  const at = { ...K.state, [l]: { ...K.state[l], paid: { ...p, a } } }, entry = snap(l, at);
+  draft[l] = '';
+  if (l === 'shop') K.commit([[['past', id], entry], [['shop', 'paid'], { ...p, a, s: storeOf('shop'), h: id }]], ['saved', entry.sn]);
+  else K.commit([[['past', id], entry], ...doneItems(), [['home', 'paid'], null]], ['saved', entry.sn]);
+  if (l === 'home') savedAt = Date.now(); draw();
+});
+let savedAt = 0;
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-pay]'); if (!b) return;
   const l = b.dataset.l, u = b.dataset.pay, p = K.state[l].paid;
@@ -178,8 +211,8 @@ document.addEventListener('click', e => {
   const b = e.target.closest('[data-clear]'); if (!b) return; const l = b.dataset.clear;
   if (sure !== l) { sure = l; draw(); setTimeout(() => { if (sure === l) { sure = null; draw(); } }, 4000); return; }
   sure = null; draft[l] = '';
-  if (l === 'shop') K.commit([[['have'], {}], ...K.closePaid('shop')], ['clear']);
-  else K.commit([...extras().filter(x => x.d).map(x => [['extra', x.id], null]), ...K.closePaid('home')], ['xclear']);
+  if (l === 'shop') K.commit([[['have'], {}], ...K.closePaid('shop')], [K.state.shop.paid ? 'new' : 'clear']);
+  else K.commit(doneItems(), ['xclear']);
 });
 
 /* motion */
@@ -223,5 +256,5 @@ function draw() {
 }
 function start(f, through = g => g()) {
   document.body.insertAdjacentHTML('beforeend', '<div class="ribbon" id="ribbon" role="status"></div>');
-  page = f; K.init(window.KITCHEN_WEEK); draw(); K.subscribe(() => through(draw));
+  page = f; K.init({ ...window.KITCHEN_WEEK, snap }); draw(); K.subscribe(() => through(draw));
 }

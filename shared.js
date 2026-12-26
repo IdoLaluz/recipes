@@ -1,7 +1,7 @@
-// The shared state of the shopping page: one Firestore document, mirrored in localStorage.
+// The shared state: one Firestore document plus one small document per finished purchase (path 'past'), mirrored in localStorage.
 // Every change is a list of [path, value] pairs (value null = delete), so two people can edit different things at once.
 (() => {
-const LS = 'mp-kitchen';
+const LS = 'mp-kitchen', LSP = 'mp-kitchen-past';
 const DOC = ['kitchen', 'main'];
 const clone = v => JSON.parse(JSON.stringify(v));
 const isMap = v => v && typeof v === 'object' && !Array.isArray(v);
@@ -20,11 +20,12 @@ const isPrefix = (a, b) => a.length <= b.length && a.every((x, i) => x === b[i])
 
 let S = blank(), pend = [], joined = '', lastUid = null, rev = 0;
 let week = null, cfg = null, fb = null, auth = null, db = null, ref = null, user = null, unsub = null;
-let status = 'off', recording = false, joining = false, timer = null, notice = '';
+let unsubPast = null, status = 'off', recording = false, joining = false, timer = null, notice = '';
 const subs = [];
 const emit = () => subs.forEach(f => f());
 const setStatus = s => { if (status !== s) { status = s; emit(); } };
-const persist = () => { try { localStorage.setItem(LS, JSON.stringify({ S, pend, joined, lastUid })); } catch (e) {} };
+const persist = () => { try { localStorage.setItem(LS, JSON.stringify({ S: { ...S, past: undefined }, pend, joined, lastUid })); } catch (e) {} };
+const persistPast = () => { try { localStorage.setItem(LSP, JSON.stringify(S.past)); } catch (e) {} };
 
 // pend: changes the server has not confirmed yet. They survive a reload and are sent again.
 function remember(path, v) {
@@ -46,10 +47,19 @@ function watch() { clearTimeout(slow); slow = setTimeout(() => { if (pend.length
 const overlay = s => { for (const e of pend) setAt(s, e.p, e.v); return s; };
 
 function send(list, marks) {
-  const args = [];
-  for (const [p, v] of list) args.push(new fb.FieldPath(...p), v === null ? fb.deleteField() : v);
+  const batch = fb.writeBatch(db);
+  apply(batch, list);
   watch();
-  return fb.updateDoc(ref, ...args).then(() => confirmed(marks), fail);
+  return batch.commit().then(() => confirmed(marks), fail);
+}
+// Sends each change to where it lives, in a batch or a transaction, so a purchase and its reset go through together.
+function apply(w, list) {
+  const args = [];
+  for (const [p, v] of list) {
+    if (p[0] === 'past') { const d = fb.doc(ref, 'past', p[1]); if (v === null) w.delete(d); else w.set(d, v); }
+    else args.push(new fb.FieldPath(...p), v === null ? fb.deleteField() : v);
+  }
+  if (args.length) w.update(ref, ...args);
 }
 function fail(e) {
   const c = e && e.code || '';
@@ -66,8 +76,9 @@ function commit(list, act) {
   if (recording) {
     const marks = list.map(([p, v]) => remember(p, v));
     persist();
+    if (list.some(([p]) => p[0] === 'past')) persistPast();
     if (unsub && joined && !joining && (status === 'live' || status === 'offline')) send(list, marks);
-  } else persist();
+  } else { persist(); persistPast(); }
   emit();
 }
 const stamp = extra => ({ ...extra, u: user ? user.uid : lastUid, t: Date.now() });
@@ -76,14 +87,17 @@ function newWeek(s) {
   const dishes = {};
   week.dishes.forEach((n, i) => { dishes[n] = { o: i }; });
   const list = [[['dishes'], dishes], [['wk'], week.id]];
-  if (s.shop && s.shop.paid) list.push(...closePaid('shop', s));
+  // What was bought and paid for is behind us, so the next list starts with no ticks. Without a payment the ticks stay.
+  if (s.shop && s.shop.paid) list.push(...closePaid('shop', s), [['have'], {}]);
   return list;
 }
-// A payment that is being cleared moves to the history, so it is not lost.
+// Clears a payment. One that was not saved to the history yet is saved on the way, so it is not lost.
 function closePaid(l, s = S) {
   const p = s[l].paid;
-  return p ? [[['past', 't' + p.t], { ...p, l }], [[l, 'paid'], null]] : [];
+  return p ? [...(p.h ? [] : [[['past', pastId(l, p)], week.snap(l, s)]]), [[l, 'paid'], null]] : [];
 }
+// Both phones give the same purchase the same id, so saving it twice at once still makes one entry.
+const pastId = (l, p) => l + p.t;
 
 async function join() {
   if (joining || !user) return;
@@ -94,7 +108,8 @@ async function join() {
       kept = '';
       const snap = await tx.get(ref);
       const mine = clone(S);
-      if (!snap.exists()) { delete mine.last; tx.set(ref, { ...mine, last: { u: user.uid, t: Date.now(), a: ['start'] } }); return; }
+      for (const id in mine.past) tx.set(fb.doc(ref, 'past', id), mine.past[id]);
+      if (!snap.exists()) { delete mine.last; delete mine.past; tx.set(ref, { ...mine, last: { u: user.uid, t: Date.now(), a: ['start'] } }); return; }
       const r = fill(snap.data()), args = [];
       const add = (p, v) => args.push(new fb.FieldPath(...p), v);
       for (const k in mine.have) if (!r.have[k]) add(['have', k], isMap(mine.have[k]) ? mine.have[k] : stamp({}));
@@ -118,15 +133,15 @@ async function join() {
 }
 let joinRev = 0;
 
-function stopListening() { if (unsub) { unsub(); unsub = null; } clearTimeout(timer); }
+function stopListening() { if (unsub) { unsub(); unsub = null; } if (unsubPast) { unsubPast(); unsubPast = null; } clearTimeout(timer); }
 function listen() {
   stopListening();
   let first = true;
   unsub = fb.onSnapshot(ref, { includeMetadataChanges: true }, snap => {
     if (snap.metadata.fromCache) { setStatus('offline'); if (!snap.exists()) return; }
     else if (!snap.exists()) { joined = ''; persist(); stopListening(); join(); return; }
-    const before = canon(S) + status, next = overlay(fill(snap.data()));
-    S = next; persist();
+    const before = canon({ ...S, past: 0 }) + status, next = fill(snap.data());
+    next.past = S.past; S = overlay(next); persist();
     if (!snap.metadata.fromCache) {
       status = 'live';
       if (first) {
@@ -136,7 +151,21 @@ function listen() {
       }
     }
     // The echo of our own change draws nothing, so it cannot cut an animation or swallow a tap.
-    if (canon(S) + status !== before) emit();
+    if (canon({ ...S, past: 0 }) + status !== before) emit();
+  }, fail);
+  listenPast();
+}
+// Only the history page reads the finished purchases.
+let pastMax = 0;
+function listenPast() {
+  if (!pastMax || !user || !unsub) return;
+  if (unsubPast) unsubPast();
+  unsubPast = fb.onSnapshot(fb.query(fb.collection(ref, 'past'), fb.orderBy('t', 'desc'), fb.limit(pastMax)), q => {
+    if (q.metadata.fromCache && q.empty) return;
+    const before = canon(S.past), got = {};
+    q.forEach(d => { got[d.id] = d.data(); });
+    S.past = got; overlay(S); persistPast();
+    if (canon(S.past) !== before) emit();
   }, fail);
 }
 // Only the server copy decides, so a phone with an older version of the page cannot bring back an older week.
@@ -144,20 +173,18 @@ function bumpWeek() {
   fb.runTransaction(db, async tx => {
     const snap = await tx.get(ref), s = fill(snap.data());
     if (s.wk >= week.id) return;
-    const args = [];
-    for (const [p, v] of [...newWeek(s), [['last'], { u: null, t: Date.now(), a: ['week'] }]]) args.push(new fb.FieldPath(...p), v === null ? fb.deleteField() : v);
-    tx.update(ref, ...args);
+    apply(tx, [...newWeek(s), [['last'], { u: null, t: Date.now(), a: ['week'] }]]);
   }).catch(fail);
 }
 function localWeek() {
-  if (S.wk < week.id) { for (const [p, v] of newWeek(S)) setAt(S, p, v); persist(); }
+  if (S.wk < week.id) { for (const [p, v] of newWeek(S)) setAt(S, p, v); persist(); persistPast(); }
 }
 
 function loadSdk(n = 0) {
   if (window.KitchenFB) return Promise.resolve(window.KitchenFB);
   return new Promise((ok, no) => {
     const s = document.createElement('script');
-    s.src = cfg.sdk || 'vendor/firebase.js?v=13.5.1' + (n ? '&r=' + n : '');
+    s.src = cfg.sdk || 'vendor/firebase.js?v=13.5.1b' + (n ? '&r=' + n : '');
     s.onload = () => window.KitchenFB ? ok(window.KitchenFB) : no(new Error('sdk'));
     s.onerror = () => no(new Error('sdk'));
     document.head.appendChild(s);
@@ -196,6 +223,7 @@ window.Kitchen = {
       const d = JSON.parse(localStorage.getItem(LS) || 'null');
       if (d && d.S) { S = fill(d.S); pend = d.pend || []; joined = d.joined || ''; lastUid = d.lastUid || null; rev = Math.max(0, ...pend.map(e => e.r)); }
       else this.migrate();
+      S.past = JSON.parse(localStorage.getItem(LSP) || '{}') || {};
     } catch (e) { S = blank(); }
     if (!cfg || joined !== cfg.projectId) { recording = false; pend = []; localWeek(); } else recording = true;
     persist();
@@ -218,7 +246,8 @@ window.Kitchen = {
   get notice() { return notice; },
   clearNotice() { notice = ''; emit(); },
   week: () => week,
-  commit, stamp, closePaid,
+  commit, stamp, closePaid, pastId,
+  history(n) { pastMax = n; listenPast(); },
   id: () => 'x' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
   subscribe: f => subs.push(f),
   signIn: (email, pw) => fb.signInWithEmailAndPassword(auth, email, pw),

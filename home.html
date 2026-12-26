@@ -31,7 +31,7 @@
 <title>השלמות לבית</title>
 <link rel="preload" href="fonts/karantina-hebrew.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="expect" href="#end" blocking="render">
-<link rel="stylesheet" href="site.css?v=202612262335">
+<link rel="stylesheet" href="site.css?v=202612262343">
 </head>
 <body data-page="home">
 <header class="top"><div class="w"><h1>השלמות לבית</h1></div></header>
@@ -41,21 +41,23 @@
 <div id="nst"></div>
 <form id="add" class="add"><label for="ai" class="vh">מה חסר בבית?</label><input id="ai" type="text" placeholder="מה חסר בבית?" autocomplete="off" enterkeyhint="done" maxlength="60"><button class="go">הוספה</button></form>
 <div id="list" class="list"></div>
+<p id="kept" class="kept" role="status"></p>
 <div id="till"></div>
 </main>
+<footer class="by" dir="ltr" lang="en">by Ido Laluz</footer>
 <nav id="tabs" class="tabs" aria-label="ניווט"></nav>
-<script src="data.js?v=202612262335"></script>
-<script src="book-data.js?v=202612262335"></script>
-<script src="recipe-steps.js?v=202612262335"></script>
-<script src="week.js?v=202612262335"></script>
-<script src="firebase-config.js?v=202612262335"></script>
-<script src="shared.js?v=202612262335"></script>
-<script src="app.js?v=202612262335"></script>
+<script src="data.js?v=202612262343"></script>
+<script src="book-data.js?v=202612262343"></script>
+<script src="recipe-steps.js?v=202612262343"></script>
+<script src="week.js?v=202612262343"></script>
+<script src="firebase-config.js?v=202612262343"></script>
+<script src="shared.js?v=202612262343"></script>
+<script src="app.js?v=202612262343"></script>
 <script>
 {
 start(() => {
   const X = extras(), st = storeOf('home'), todo = X.filter(x => !x.d), P = x => own(st, homeKey(x.n));
-  const left = todo.reduce((a, x) => a + (P(x) ? P(x).p : 0), 0), all = X.reduce((a, x) => a + (P(x) ? P(x).p : 0), 0), miss = todo.filter(x => !P(x)).length;
+  const left = todo.reduce((a, x) => a + (P(x) ? P(x).p : 0), 0), miss = todo.filter(x => !P(x)).length;
   $('head').innerHTML = `${storeSelect('home')}<p class="left">${left ? `<b class="roll" data-roll="home">${Math.round(left)} ₪</b>` : ''}<span>${todo.length ? (todo.length === 1 ? 'עוד פריט אחד' : 'עוד ' + todo.length + ' פריטים') + (left && miss ? `, ${miss} בלי מחיר` : '') : ''}</span></p>`;
   $('nst').innerHTML = storeForm('home');
   $('list').innerHTML = X.length ? `<ul class="rows">${[...todo, ...X.filter(x => x.d)].map(x => {
@@ -64,7 +66,8 @@ start(() => {
     <button type="button" class="pr${p ? ' own' : ''}" data-price="${x.id}" aria-expanded="${!!open}" aria-label="מחיר ${esc(x.n)}">${p ? nis(p.p) : 'מחיר?'}</button>
     ${open ? priceForm('home', k, x.n, 'סך הכול', null, `<button type="button" class="tx bad" data-del="${x.id}">למחוק מהרשימה</button>`) : ''}</li>`; }).join('')}</ul>`
     : '<p class="none">אין כרגע מה להשלים. כל מה שנגמר במהלך השבוע נכנס לכאן, בנפרד מהקניות למתכונים.</p>';
-  $('till').innerHTML = X.length || K.state.home.paid || Object.values(K.state.past).some(x => x.l === 'home') ? till('home', all, 'להוריד מהרשימה את מה שסומן') : '';
+  $('till').innerHTML = X.length ? till('home', X.reduce((a, x) => a + (x.d && P(x) ? P(x).p : 0), 0), X.some(x => x.d)) : '';
+  $('kept').innerHTML = Date.now() - savedAt < 20000 ? 'הקנייה נשמרה. <a href="history.html">לראות בהיסטוריה</a>' : '';
 });
 $('add').addEventListener('submit', e => { e.preventDefault(); const i = $('ai'), t = i.value.trim().slice(0, 60); if (!t) return; i.value = ''; const id = fx.just = K.id(); K.commit([[['extra', id], K.stamp({ n: t, d: 0, o: Date.now() })]], ['x+', t]); i.focus(); });
 document.addEventListener('change', e => { const k = e.target.dataset.k, x = k && K.state.extra[k]; if (!x) return; fx.just = k; K.commit([[['extra', k, 'd'], e.target.checked ? 1 : 0]], [e.target.checked ? 'xd+' : 'xd-', x.n]); });
