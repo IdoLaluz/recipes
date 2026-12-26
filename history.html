@@ -31,7 +31,7 @@
 <title>היסטוריית קניות</title>
 <link rel="preload" href="fonts/karantina-hebrew.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="expect" href="#end" blocking="render">
-<link rel="stylesheet" href="site.css?v=202612262343">
+<link rel="stylesheet" href="site.css?v=202612262344">
 </head>
 <body data-page="past">
 <header class="top"><div class="w"><h1>היסטוריה</h1></div></header>
@@ -42,13 +42,13 @@
 </main>
 <footer class="by" dir="ltr" lang="en">by Ido Laluz</footer>
 <nav id="tabs" class="tabs" aria-label="ניווט"></nav>
-<script src="data.js?v=202612262343"></script>
-<script src="book-data.js?v=202612262343"></script>
-<script src="recipe-steps.js?v=202612262343"></script>
-<script src="week.js?v=202612262343"></script>
-<script src="firebase-config.js?v=202612262343"></script>
-<script src="shared.js?v=202612262343"></script>
-<script src="app.js?v=202612262343"></script>
+<script src="data.js?v=202612262344"></script>
+<script src="book-data.js?v=202612262344"></script>
+<script src="recipe-steps.js?v=202612262344"></script>
+<script src="week.js?v=202612262344"></script>
+<script src="firebase-config.js?v=202612262344"></script>
+<script src="shared.js?v=202612262344"></script>
+<script src="app.js?v=202612262344"></script>
 <script>
 {
 const open = new Set(); let max = 60, del = null;
@@ -56,9 +56,9 @@ const NAME = { shop: 'קניות לשבוע', home: 'השלמות לבית' };
 const total = x => x.i.reduce((a, y) => a + (y.d && y.c ? y.c : 0), 0);
 const line = y => `<li><span>${esc(y.n)}${y.q ? ` <small>${esc(y.q)}</small>` : ''}</span><b>${y.c == null ? '' : (y.g ? '~' : '') + nis(y.c)}</b></li>`;
 function slip(id, x) {
-  const got = x.i.filter(y => y.d), not = x.i.filter(y => !y.d), sum = total(x);
+  const got = x.i.filter(y => y.d), not = x.i.filter(y => !y.d), sum = total(x), miss = got.filter(y => y.c == null).length;
   return `<div class="slip"><ul>${got.map(line).join('')}</ul>
-    ${sum ? `<p class="end"><span>לפי המחירים ברשימה</span><b>${nis(sum)}</b></p>` : ''}${x.a != null ? `<p class="end paid"><span>שולם בקופה</span><b>${nis(x.a)}</b></p>` : ''}
+    ${sum ? `<p class="end"><span>לפי המחירים ברשימה${miss ? `, ${miss} בלי מחיר` : ''}</span><b>${nis(sum)}</b></p>` : ''}${x.a != null ? `<p class="end paid"><span>שולם בקופה</span><b>${+x.a.toFixed(2)} ₪</b></p>` : ''}
     ${not.length ? `<p class="not">לא סומנו: ${esc(not.map(y => y.n).join(', '))}</p>` : ''}
     <button type="button" class="tx bad" data-del="${esc(id)}">${del === id ? 'לחיצה נוספת תמחק' : 'למחוק מההיסטוריה'}</button></div>`;
 }

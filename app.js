@@ -227,7 +227,7 @@ function roll() {
     if (calm || old === undefined || old === now) return;
     const n = (now.match(/^\d+/) || [''])[0], o = (old.match(/^\d+/) || [''])[0].padStart(n.length, '0').slice(-n.length); if (!n) return;
     el.setAttribute('aria-label', now);
-    el.innerHTML = `<span class="ds" aria-hidden="true">${[...n].map((c, i) => `<i style="--f:${o[i]};--t:${c}">0\n1\n2\n3\n4\n5\n6\n7\n8\n9</i>`).join('')}</span>${esc(now.slice(n.length))}`;
+    el.innerHTML = `<span class="ds" aria-hidden="true">${[...n].map((c, i) => `<i style="--f:${o[i]};--t:${c}">0\n1\n2\n3\n4\n5\n6\n7\n8\n9</i>`).join('')}</span>${esc(now.slice(n.length).replace(/^ /, '\u00a0'))}`;
   });
 }
 // The other person's change: their row lights up and a ribbon says what it was.
