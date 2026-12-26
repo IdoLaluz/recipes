@@ -1,8 +1,7 @@
-@font-face{font-family:Karantina;font-weight:700;font-display:swap;src:url(fonts/karantina-hebrew.woff2) format('woff2');unicode-range:U+0590-05FF,U+20AA,U+FB1D-FB4F}
+@font-face{font-family:Karantina;font-weight:700;font-display:swap;src:url(fonts/karantina-hebrew.woff2) format('woff2');unicode-range:U+0020,U+05D0-05EA,U+05F3-05F4}
 @font-face{font-family:'IBM Plex Sans Hebrew';font-weight:400;font-display:swap;src:url(fonts/plex-hebrew-400.woff2) format('woff2');unicode-range:U+0590-05FF,U+20AA,U+FB1D-FB4F}
 @font-face{font-family:'IBM Plex Sans Hebrew';font-weight:600;font-display:swap;src:url(fonts/plex-hebrew-600.woff2) format('woff2');unicode-range:U+0590-05FF,U+20AA,U+FB1D-FB4F}
 @font-face{font-family:'IBM Plex Sans Hebrew';font-weight:700;font-display:swap;src:url(fonts/plex-hebrew-700.woff2) format('woff2');unicode-range:U+0590-05FF,U+20AA,U+FB1D-FB4F}
-@font-face{font-family:Karantina;font-weight:700;font-display:swap;src:url(fonts/karantina-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+2013-2014,U+2018-201E,U+2026,U+2212}
 @font-face{font-family:'IBM Plex Sans Hebrew';font-weight:400;font-display:swap;src:url(fonts/plex-latin-400.woff2) format('woff2');unicode-range:U+0000-00FF,U+2013-2014,U+2018-201E,U+2026,U+2212}
 @font-face{font-family:'IBM Plex Sans Hebrew';font-weight:600;font-display:swap;src:url(fonts/plex-latin-600.woff2) format('woff2');unicode-range:U+0000-00FF,U+2013-2014,U+2018-201E,U+2026,U+2212}
 @font-face{font-family:'IBM Plex Sans Hebrew';font-weight:700;font-display:swap;src:url(fonts/plex-latin-700.woff2) format('woff2');unicode-range:U+0000-00FF,U+2013-2014,U+2018-201E,U+2026,U+2212}
@@ -21,11 +20,11 @@ button{background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 :focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 
-/* sign lettering: page names, dish names, totals */
+/* sign lettering for page and dish names. Its 8 reads like a 0, so figures always use the text face. */
 .top{background:var(--green);color:#fff;padding-top:env(safe-area-inset-top)}
 .top .w{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;padding-block:14px 10px}
 .top h1{font:700 76px/.8 var(--sign)}
-.big{font:700 34px/.9 var(--sign);color:var(--sun)}
+.big{font-weight:700;font-size:21px;line-height:1;color:var(--sun)}
 h2{font:700 34px/1 var(--sign)}
 
 .go{background:var(--green);color:#fff;font-weight:600;min-height:48px;padding:0 20px;text-align:center}
@@ -70,7 +69,7 @@ input:not([type=checkbox]),select{min-height:48px;border:2px solid var(--ink);ba
 .store span{color:var(--mut);white-space:nowrap}
 .store select{border:0;border-bottom:2px solid var(--ink);min-height:44px;padding:0 0 0 24px;width:auto;max-width:44vw;field-sizing:content;font-weight:700;font-size:18px;text-overflow:ellipsis;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 9'%3E%3Cpath d='M1.5 1.5L7 7l5.5-5.5' fill='none' stroke='%23161d18' stroke-width='2.4'/%3E%3C/svg%3E") 0 52%/14px 9px no-repeat}
 .left{display:grid;justify-items:end;text-align:end;line-height:1.2}
-.left b{font:700 38px/.85 var(--sign);white-space:nowrap}
+.left b{font-weight:700;font-size:27px;line-height:1.05;letter-spacing:-.02em;white-space:nowrap}
 .left>span{font-size:13.5px;color:var(--mut)}
 
 .list section{padding-top:28px}
@@ -117,7 +116,7 @@ input:not([type=checkbox]),select{min-height:48px;border:2px solid var(--ink);ba
 .days .late img{opacity:.35}
 @media(min-width:700px){.days>*{aspect-ratio:4/3}}
 .wide{display:flex;justify-content:space-between;align-items:center;margin-top:18px;min-height:58px;text-decoration:none;font-size:18px}
-.wide b{font:700 32px/.8 var(--sign);color:var(--sun)}
+.wide b{font-weight:700;font-size:23px;line-height:1;color:var(--sun)}
 .dish{padding-top:30px}
 .dish>a{color:var(--ink);text-decoration:none}
 .dish .ph{aspect-ratio:4/3;margin-inline:-18px;overflow:hidden}
@@ -140,7 +139,7 @@ input:not([type=checkbox]),select{min-height:48px;border:2px solid var(--ink);ba
 .swapbar .tx{display:flex;align-items:center}
 #list>section{padding-top:28px}
 #list>section h2{padding-bottom:12px}
-#list>section h2 span{color:var(--green)}
+#list>section h2 span{color:var(--green);font-size:20px}
 .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}
 @media(min-width:700px){.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .tile{position:relative}
@@ -173,7 +172,7 @@ input:not([type=checkbox]),select{min-height:48px;border:2px solid var(--ink);ba
 .steps{counter-reset:s}
 .steps li{counter-increment:s;border-top:1px solid var(--line)}
 .steps button{display:grid;grid-template-columns:46px minmax(0,1fr);width:100%;padding:16px 0;font-size:20px;line-height:1.55}
-.steps button::before{content:counter(s);font:700 58px/.75 var(--sign);color:var(--green);padding-top:4px}
+.steps button::before{content:counter(s);font-weight:700;font-size:38px;line-height:.85;letter-spacing:-.03em;color:var(--green)}
 .steps button[aria-pressed=true]{color:var(--mut)}
 .steps button[aria-pressed=true]::before{color:var(--line)}
 .packn{border-top:3px solid var(--ink);padding-top:14px;font-size:18px}
