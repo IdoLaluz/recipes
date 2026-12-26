@@ -31,7 +31,7 @@
 <title>ספר המתכונים</title>
 <link rel="preload" href="fonts/karantina-hebrew.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="expect" href="#end" blocking="render">
-<link rel="stylesheet" href="site.css?v=202612262351">
+<link rel="stylesheet" href="site.css?v=202612262352">
 </head>
 <body data-page="book">
 <div id="lv"><header class="top"><div class="w"><h1>מתכונים</h1><p class="big" id="cnt" role="status">74</p></div></header>
@@ -43,13 +43,13 @@
 <main id="rv" hidden></main>
 <footer class="by" dir="ltr" lang="en">by Ido Laluz</footer>
 <nav id="tabs" class="tabs" aria-label="ניווט"></nav>
-<script src="data.js?v=202612262351"></script>
-<script src="book-data.js?v=202612262351"></script>
-<script src="recipe-steps.js?v=202612262351"></script>
-<script src="week.js?v=202612262351"></script>
-<script src="firebase-config.js?v=202612262351"></script>
-<script src="shared.js?v=202612262351"></script>
-<script src="app.js?v=202612262351"></script>
+<script src="data.js?v=202612262352"></script>
+<script src="book-data.js?v=202612262352"></script>
+<script src="recipe-steps.js?v=202612262352"></script>
+<script src="week.js?v=202612262352"></script>
+<script src="firebase-config.js?v=202612262352"></script>
+<script src="shared.js?v=202612262352"></script>
+<script src="app.js?v=202612262352"></script>
 <script>
 {
 const CH=[['poultry','עוף והודו','מעוף טחון ועד ירכיים בתנור. רוב המנות כאן מהמטבח היפני, התאילנדי והמקסיקני.'],
@@ -76,7 +76,7 @@ const FILTERS = [['all', 'הכול'], ...CH.map(c => [c[0], c[1]]), ['star', 'מ
 const SORTS = [['', 'רגיל'], ['e', 'קלות הכנה'], ['h', 'בריאות המנה']];
 const inWeek = n => !!K.state.dishes[n];
 const tile = n => { const r = R[n], b = B[n], on = inWeek(n);
-  return `<li class="tile${on ? ' on' : ''}"><a href="${swap ? '#' : '#r' + n}"${swap ? ` data-to="${n}"` : ''} data-n="${n}"><span class="ph"><img src="${b.img}" alt="" loading="lazy"><span class="no">${n}${r.star ? ' · מומלץ' : ''}</span></span><span class="t">${esc(b.title)}</span><span class="s">${esc(r.carb)} · ${esc(b.time)} · ${esc(r.cost)} למנה${swap ? `<br>${esc(b.keep)}` : ''}</span>${scores(n)}</a>${swap ? '' : `<button type="button" data-w="${n}" aria-pressed="${on}" aria-label="${on ? 'להוריד מהשבוע' : 'להוסיף לשבוע'}: ${esc(b.title)}">${on ? 'השבוע' : '+'}</button>`}</li>`; };
+  return `<li class="tile${on ? ' on' : ''}"><a href="${swap ? '#' : '#r' + n}"${swap ? ` data-to="${n}"` : ''} data-n="${n}"><span class="ph"><img src="${b.img}" alt="" loading="lazy"><span class="no">${n}${r.star ? ' · מומלץ' : ''}</span></span><span class="t">${esc(b.title)}</span><span class="s">${esc(r.carb)} · ${esc(b.time)} · <span class="nw">${esc(r.cost)} למנה</span>${swap ? `<br>${esc(b.keep)}` : ''}</span>${scores(n)}</a>${swap ? '' : `<button type="button" data-w="${n}" aria-pressed="${on}" aria-label="${on ? 'להוריד מהשבוע' : 'להוסיף לשבוע'}: ${esc(b.title)}">${on ? 'השבוע' : '+'}</button>`}</li>`; };
 function drawList() {
   const q = $('q').value.trim();
   $('chips').innerHTML = FILTERS.map(([k, t]) => `<button type="button" data-c="${k}" aria-pressed="${k === chap}">${t}</button>`).join('');
