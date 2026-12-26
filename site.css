@@ -71,7 +71,7 @@ input:not([type=checkbox]),select{min-height:48px;border:2px solid var(--ink);ba
 .store select{border:0;border-bottom:2px solid var(--ink);min-height:44px;padding:0 0 0 24px;width:auto;max-width:44vw;field-sizing:content;font-weight:700;font-size:18px;text-overflow:ellipsis;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 9'%3E%3Cpath d='M1.5 1.5L7 7l5.5-5.5' fill='none' stroke='%23161d18' stroke-width='2.4'/%3E%3C/svg%3E") 0 52%/14px 9px no-repeat}
 .left{display:grid;text-align:end;line-height:1.2}
 .left b{font:700 38px/.85 var(--sign);white-space:nowrap}
-.left span{font-size:13.5px;color:var(--mut)}
+.left>span{font-size:13.5px;color:var(--mut)}
 
 .list section{padding-top:28px}
 .list section h2{padding-bottom:6px}
@@ -188,8 +188,9 @@ input:not([type=checkbox]),select{min-height:48px;border:2px solid var(--ink);ba
 .list h2 .star{margin-inline-start:10px}
 .ribbon{position:fixed;inset-inline:0;bottom:calc(var(--tab) + env(safe-area-inset-bottom));z-index:19;background:var(--sun);color:var(--ink);font-weight:600;padding:12px 18px;text-align:center;pointer-events:none;transform:translateY(110%);visibility:hidden}
 .ribbon.up{visibility:visible;transform:none}
-.roll{white-space:nowrap}
-.roll .ds{display:inline-flex;direction:ltr;height:1em;overflow:hidden;vertical-align:text-bottom}
+.roll{display:inline-flex;align-items:center;white-space:pre}
+.tabs .roll{line-height:1}
+.roll .ds{display:inline-flex;direction:ltr;height:1em;overflow:hidden}
 .roll .ds i{font-style:normal;display:block;line-height:1;white-space:pre;text-align:center;transform:translateY(calc(var(--t)*-1em))}
 .open{display:none}
 .wide{box-shadow:5px 5px 0 var(--ink)}

@@ -63,10 +63,10 @@ function drawTabs() {
 function actText(a) {
   const nm = k => D.items[k] ? D.items[k][0] : k;
   switch (a && a[0]) {
-    case 'have+': return nm(a[1]) + ' סומן'; case 'have-': return 'הסימון של ' + nm(a[1]) + ' ירד';
+    case 'have+': return 'סימון: ' + nm(a[1]); case 'have-': return 'ביטול סימון: ' + nm(a[1]);
     case 'clear': return 'הסימונים נוקו'; case 'dish+': return 'נוספה מנה: ' + title(a[1]); case 'dish-': return 'ירדה מנה: ' + title(a[1]);
     case 'swap': return title(a[2]) + ' במקום ' + title(a[1]); case 'suggest': return 'חזרה להצעה לשבת'; case 'week': return 'הצעה חדשה לשבת';
-    case 'x+': return 'נוסף לבית: ' + a[1]; case 'x-': return 'נמחק מהבית: ' + a[1]; case 'xd+': return a[1] + ' סומן'; case 'xd-': return 'הסימון של ' + a[1] + ' ירד'; case 'xclear': return 'הרשימה לבית נוקתה ממה שנקנה';
+    case 'x+': return 'נוסף לבית: ' + a[1]; case 'x-': return 'נמחק מהבית: ' + a[1]; case 'xd+': return 'סימון: ' + a[1]; case 'xd-': return 'ביטול סימון: ' + a[1]; case 'xclear': return 'הרשימה לבית נוקתה ממה שנקנה';
     case 'price': return 'מחיר חדש: ' + a[1]; case 'price-': return 'המחיר של ' + a[1] + ' חזר למקור';
     case 'store': return 'קונים ב' + (stores()[a[1]] || 'חנות אחרת'); case 'paid': return 'סומן מי שילם'; case 'paid-': return 'סימון התשלום ירד';
     case 'name': return 'הצטרפות לרשימה'; case 'start': return 'הרשימה המשותפת נפתחה';
@@ -81,7 +81,7 @@ function drawSync() {
   const needName = K.uid && s !== 'denied' && !K.state.people[K.uid] && s !== 'connecting';
   const offline = w ? `אין חיבור. ${w === 1 ? 'שינוי אחד ממתין' : w + ' שינויים ממתינים'} בטלפון` : 'אין חיבור. אפשר להמשיך לסמן';
   const line = { loading: 'מתחבר', connecting: 'מתחבר', out: 'הרשימה הזאת רק בטלפון הזה', denied: 'החשבון הזה לא מורשה', offline,
-    live: l && who(l.u) ? `${esc(who(l.u))}, ${when(l.t)}: ${esc(actText(l.a))}` : l && actText(l.a) ? esc(actText(l.a)) : 'מסונכרן' }[s];
+    live: l && who(l.u) ? `${esc(who(l.u))}, ${when(l.t)} · ${esc(actText(l.a))}` : l && actText(l.a) ? esc(actText(l.a)) : 'מסונכרן' }[s];
   if (el.contains(document.activeElement) && document.activeElement.tagName === 'INPUT' && el.dataset.s === s + needName + panel) return;
   el.dataset.s = s + needName + panel;
   el.className = 'sync ' + s;
@@ -204,7 +204,7 @@ function news() {
   if (!first && l && t !== fx.seen && l.u && l.u !== K.uid && who(l.u) && K.status === 'live') {
     const a = l.a || [], x = Object.entries(K.state.extra).find(([, v]) => v.n === a[1]);
     fx.theirs = x && /^x/.test(a[0]) ? x[0] : a[1];
-    const r = $('ribbon'); r.textContent = who(l.u) + ': ' + actText(a); r.classList.add('up');
+    const r = $('ribbon'); r.textContent = who(l.u) + ' · ' + actText(a); r.classList.add('up');
     clearTimeout(ribT); ribT = setTimeout(() => r.classList.remove('up'), 2800);
   }
   fx.seen = t;
