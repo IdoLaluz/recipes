@@ -31,7 +31,7 @@
 <title>רשימת קניות</title>
 <link rel="preload" href="fonts/karantina-hebrew.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="expect" href="#end" blocking="render">
-<link rel="stylesheet" href="site.css?v=20261227b">
+<link rel="stylesheet" href="site.css?v=202612262330">
 </head>
 <body data-page="shop">
 <header class="top"><div class="w"><h1>קניות</h1></div></header>
@@ -45,20 +45,20 @@
 <p class="foot"><span id="foot"></span>מחירי הבסיס הם מחירי מדף באתר רמי לוי, 11 עד 23 בדצמבר. בשר, דגים, ירקות ופירות מחושבים לפי המשקל במתכון.</p>
 </main>
 <nav id="tabs" class="tabs" aria-label="ניווט"></nav>
-<script src="data.js?v=20261227b"></script>
-<script src="book-data.js?v=20261227b"></script>
-<script src="recipe-steps.js?v=20261227b"></script>
-<script src="week.js?v=20261227b"></script>
-<script src="firebase-config.js?v=20261227b"></script>
-<script src="shared.js?v=20261227b"></script>
-<script src="app.js?v=20261227b"></script>
+<script src="data.js?v=202612262330"></script>
+<script src="book-data.js?v=202612262330"></script>
+<script src="recipe-steps.js?v=202612262330"></script>
+<script src="week.js?v=202612262330"></script>
+<script src="firebase-config.js?v=202612262330"></script>
+<script src="shared.js?v=202612262330"></script>
+<script src="app.js?v=202612262330"></script>
 <script>
 {
 let hide = false;
 const spices = by => by.map(n => ST.SP[n]).filter(Boolean).join('; ');
 function row(k, e) {
   const [nm, u] = D.items[k], b = e.b, h = e.have, open = ed && ed.l === 'shop' && ed.k === k;
-  const need = b.mode === 'pack' && k !== 'spice' ? ` · צריך ${unitQ(e.q, u)}` : '';
+  const q = unitQ(e.q, u), need = b.mode === 'pack' && k !== 'spice' && q !== b.what ? ` · צריך ${q}` : '';
   const sub = k === 'spice' ? esc(spices(e.by)) : esc(b.what + need) + (b.note ? `<span class="${b.warn ? 'warn' : ''}"> · ${esc(b.note)}</span>` : '');
   return `<li class="row${h ? ' done' : ''}${mark(k)}"><label><input type="checkbox" data-k="${k}"${h ? ' checked' : ''}><span class="nm">${esc(nm)}</span><span class="q">${sub}${h && who(h.u) ? ` · ${esc(who(h.u))}` : ''}</span></label>
   <button type="button" class="pr${b.own ? ' own' : ''}" data-price="${k}" aria-expanded="${!!open}" aria-label="מחיר ${esc(nm)}">${b.cost == null ? 'מחיר?' : (b.guess ? '~' : '') + nis(b.cost)}</button>

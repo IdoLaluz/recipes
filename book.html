@@ -31,7 +31,7 @@
 <title>ספר המתכונים</title>
 <link rel="preload" href="fonts/karantina-hebrew.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="expect" href="#end" blocking="render">
-<link rel="stylesheet" href="site.css?v=20261227b">
+<link rel="stylesheet" href="site.css?v=202612262330">
 </head>
 <body data-page="book">
 <div id="lv"><header class="top"><div class="w"><h1>מתכונים</h1><p class="big">74</p></div></header>
@@ -42,13 +42,13 @@
 </div>
 <main id="rv" hidden></main>
 <nav id="tabs" class="tabs" aria-label="ניווט"></nav>
-<script src="data.js?v=20261227b"></script>
-<script src="book-data.js?v=20261227b"></script>
-<script src="recipe-steps.js?v=20261227b"></script>
-<script src="week.js?v=20261227b"></script>
-<script src="firebase-config.js?v=20261227b"></script>
-<script src="shared.js?v=20261227b"></script>
-<script src="app.js?v=20261227b"></script>
+<script src="data.js?v=202612262330"></script>
+<script src="book-data.js?v=202612262330"></script>
+<script src="recipe-steps.js?v=202612262330"></script>
+<script src="week.js?v=202612262330"></script>
+<script src="firebase-config.js?v=202612262330"></script>
+<script src="shared.js?v=202612262330"></script>
+<script src="app.js?v=202612262330"></script>
 <script>
 {
 const CH=[['poultry','עוף והודו','מעוף טחון ועד ירכיים בתנור. רוב המנות כאן מהמטבח היפני, התאילנדי והמקסיקני.'],
@@ -89,7 +89,7 @@ function drawRecipe(n) {
   const r = R[n], b = B[n], i = ORDER.indexOf(n), pv = ORDER[i - 1], nx = ORDER[i + 1], kc = r.kp.match(/\d+/g) || [], on = inWeek(n), ds = doneSteps[n] || (doneSteps[n] = new Set());
   $('rv').innerHTML = `<div class="hero" style="view-transition-name:photo"><img src="${b.img}" alt="${esc(b.title)}"></div>
   <div class="rhead${enter ? ' rin' : ''}"><div class="w"><p class="up"><a href="#">כל המתכונים</a><span>מתכון ${n}</span></p><h1>${esc(b.title)}</h1><p class="desc">${esc(b.desc)}</p>
-  <button type="button" class="line" data-w="${n}" aria-pressed="${on}">${on ? 'במנות השבוע. להוריד?' : 'להוסיף לשבוע'}</button></div></div>
+  <button type="button" class="line" data-w="${n}" aria-pressed="${on}">${on ? 'להוריד מהשבוע' : 'להוסיף לשבוע'}</button></div></div>
   <div class="w"><dl class="facts"><div><dt>זמן</dt><dd>${esc(b.time)}</dd></div><div><dt>כמות</dt><dd>${r.p} מנות</dd></div><div><dt>עלות למנה</dt><dd>${esc(r.cost)}</dd></div><div><dt>שמירה</dt><dd>${esc(b.keep)}</dd></div><div><dt>למנה, בערך</dt><dd>${kc[0] || '?'} קלוריות, ${kc[1] || '?'} גרם חלבון</dd></div><div><dt>ציון</dt><dd>בריאות ${num(r.h)}, קלות ${num(r.e)}${String(r.h).includes('הערכה') ? ' (הערכה)' : ''}</dd></div></dl>
   <div class="cook"><section><h2>מצרכים</h2><ul class="ing">${r.it.map(([k, q]) => { const [a, l] = amt(k, q, n); return `<li><b>${esc(a)}</b><span>${esc(l)}</span></li>`; }).join('')}</ul></section>
   <section><h2>הכנה</h2><ol class="steps">${(ST.S[n] || []).map((s, j) => `<li><button type="button" data-step="${j}" aria-pressed="${ds.has(j)}">${esc(s)}</button></li>`).join('')}</ol>${b.note ? `<p class="packn"><b>אריזה וחימום.</b> ${esc(b.note)}</p>` : ''}</section></div>

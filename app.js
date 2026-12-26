@@ -33,12 +33,14 @@ function buy(k, q, st) {
   const [prod, size, lab, base, mode, stt] = D.pk[k], name = D.items[k][0], o = own(st, k);
   const p = o ? o.p : base;
   let n, what;
-  if (mode === 'kg') { n = q / 1000; what = 'כ-' + (n < 1 ? round(n) : round(n, 1)) + ' ק"ג'; }
+  if (mode === 'kg') { n = q / 1000; what = unitQ(q, 'גרם'); }
   else if (mode === 'ukg') { const u = Math.ceil(q - 0.01); n = u / size; what = u + " יח'"; }
   else { n = size ? Math.max(1, Math.ceil(q / size - 0.05)) : 1; what = (n > 1 ? n + ' × ' : '') + (lab || 'אריזה'); }
-  let note = prod === name || k === 'spice' ? '' : prod;
-  if (stt === 'none') note = 'לא נמכר ברמי לוי';
-  return { cost: p == null ? null : n * p, own: !!o, guess: !o && st !== 'rl', base, p, what, note, warn: stt === 'none' || stt === 'nf', per: mode === 'pack' ? 'לאריזה' + (lab ? ', ' + lab : '') : 'לק"ג', mode };
+  // The product notes describe what Rami Levy's site had, so another store shows only what still matters there.
+  let note = prod === name || k === 'spice' || (mode === 'kg' && stt === 'ok') ? '' : prod.replace(/^.*?לא נמצאו?ה?, /, 'לא נמצא ברמי לוי, ');
+  if (st !== 'rl') note = (prod.match(/\(לוודא[^)]*\)/) || [''])[0].slice(1, -1);
+  else if (stt === 'none') note = 'לא נמכר ברמי לוי';
+  return { cost: p == null ? null : n * p, own: !!o, guess: !o && st !== 'rl', base, p, what, note, warn: !!note && (st !== 'rl' || stt === 'none' || stt === 'nf'), per: mode === 'pack' ? 'לאריזה' + (lab ? ', ' + lab : '') : 'לק"ג', mode };
 }
 const unitQ = (q, u) => u === 'גרם' && q >= 1000 ? round(q / 1000) + ' ק"ג' : u === 'מ"ל' && q >= 1000 ? round(q / 1000) + ' ליטר' : (round(q) === 0.5 ? 'חצי' : round(q)) + ' ' + u;
 function basket() {

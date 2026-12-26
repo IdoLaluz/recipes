@@ -68,7 +68,7 @@ input:not([type=checkbox]),select{min-height:48px;border:2px solid var(--ink);ba
 .stick #head{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:66px}
 .store{display:flex;align-items:baseline;gap:4px}
 .store span{color:var(--mut);white-space:nowrap}
-.store select{border:0;border-bottom:2px solid var(--ink);min-height:44px;padding:0 0 0 20px;width:auto;max-width:42vw;font-weight:700;font-size:18px;text-overflow:ellipsis;background:linear-gradient(45deg,transparent 50%,var(--ink) 50%) 5px 55%/6px 6px no-repeat,linear-gradient(-45deg,transparent 50%,var(--ink) 50%) 0 55%/6px 6px no-repeat}
+.store select{border:0;border-bottom:2px solid var(--ink);min-height:44px;padding:0 0 0 24px;width:auto;max-width:44vw;field-sizing:content;font-weight:700;font-size:18px;text-overflow:ellipsis;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 9'%3E%3Cpath d='M1.5 1.5L7 7l5.5-5.5' fill='none' stroke='%23161d18' stroke-width='2.4'/%3E%3C/svg%3E") 0 52%/14px 9px no-repeat}
 .left{display:grid;text-align:end;line-height:1.2}
 .left b{font:700 38px/.85 var(--sign);white-space:nowrap}
 .left span{font-size:13.5px;color:var(--mut)}
@@ -264,7 +264,7 @@ input:not([type=checkbox]),select{min-height:48px;border:2px solid var(--ink);ba
 /* scroll-led photographs, on the compositor only */
 @supports(animation-timeline:view()){
 .dish .ph img{animation:drift linear both;animation-timeline:view()}
-@keyframes drift{from{transform:scale(1.18) translateY(-7%)}to{transform:scale(1.18) translateY(7%)}}
+@keyframes drift{from{transform:scale(1.12) translateY(-5%)}to{transform:scale(1.12) translateY(5%)}}
 .tile .ph img{animation:settle linear both;animation-timeline:view();animation-range:entry 0% cover 38%}
 @keyframes settle{from{transform:scale(1.22)}}
 .hero img{animation:sink linear both;animation-timeline:scroll();animation-range:0 70vh}
