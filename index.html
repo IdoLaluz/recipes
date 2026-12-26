@@ -31,7 +31,7 @@
 <title>המטבח של עידו ואופיר</title>
 <link rel="preload" href="fonts/karantina-hebrew.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="expect" href="#end" blocking="render">
-<link rel="stylesheet" href="site.css?v=202612262344">
+<link rel="stylesheet" href="site.css?v=202612262351">
 </head>
 <body data-page="week">
 <script>try{if(!sessionStorage.getItem('mp-open')&&!location.hash){document.documentElement.classList.add('first');sessionStorage.setItem('mp-open','1')}}catch(e){}</script>
@@ -46,13 +46,13 @@
 </main>
 <footer class="by" dir="ltr" lang="en">by Ido Laluz</footer>
 <nav id="tabs" class="tabs" aria-label="ניווט"></nav>
-<script src="data.js?v=202612262344"></script>
-<script src="book-data.js?v=202612262344"></script>
-<script src="recipe-steps.js?v=202612262344"></script>
-<script src="week.js?v=202612262344"></script>
-<script src="firebase-config.js?v=202612262344"></script>
-<script src="shared.js?v=202612262344"></script>
-<script src="app.js?v=202612262344"></script>
+<script src="data.js?v=202612262351"></script>
+<script src="book-data.js?v=202612262351"></script>
+<script src="recipe-steps.js?v=202612262351"></script>
+<script src="week.js?v=202612262351"></script>
+<script src="firebase-config.js?v=202612262351"></script>
+<script src="shared.js?v=202612262351"></script>
+<script src="app.js?v=202612262351"></script>
 <script>
 {
 const NAMES = ['א', 'ב', 'ג', 'ד', 'ה'], FULL = ['ראשון', 'שני', 'שלישי', 'רביעי', 'חמישי'];
@@ -88,7 +88,8 @@ start(() => {
   }).join('');
   was = out.map(o => o ? o.n : 0); try { sessionStorage.setItem('mp-days', JSON.stringify(was)); } catch (e) {}
   $('dishes').innerHTML = q.map(x => `<article class="dish" style="view-transition-name:dish-${x.n}"><a href="book.html#r${x.n}" data-n="${x.n}"><div class="ph"><img src="${B[x.n].img}" alt=""></div><h2>${esc(title(x.n))}</h2></a>
-    <p><b>${x.on.length ? list(x.on.map(d => FULL[d - 1])) : 'בלי יום'}</b>· ${esc(note(x))}</p>
+    <p><b>${x.on.length ? list(x.on.map(d => FULL[d - 1])) : 'בלי יום'}</b>· ${esc(note(x))}${x.on.length && x.left > 0 ? ` נשארות ${x.left * 2} מנות אחרי חמישי.` : ''}</p>
+    <p class="info">${R[x.n].p} מנות · ${esc(R[x.n].carb)} · ${esc(R[x.n].cost)} למנה<br>${kcal(x.n)}</p>${scores(x.n)}
     <div class="do"><a href="book.html#swap${x.n}">החלפה</a><button type="button" class="tx" data-rm="${x.n}">הסרה</button></div></article>`).join('')
     || '<p class="none">עוד אין מנות לשבוע הזה. בוחרים מתוך המתכונים, והקניות מתעדכנות לבד.</p>';
   const isSug = cur.length === sug.length && sug.every(n => cur.includes(n));

@@ -31,25 +31,25 @@
 <title>ספר המתכונים</title>
 <link rel="preload" href="fonts/karantina-hebrew.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="expect" href="#end" blocking="render">
-<link rel="stylesheet" href="site.css?v=202612262344">
+<link rel="stylesheet" href="site.css?v=202612262351">
 </head>
 <body data-page="book">
-<div id="lv"><header class="top"><div class="w"><h1>מתכונים</h1><p class="big">74</p></div></header>
+<div id="lv"><header class="top"><div class="w"><h1>מתכונים</h1><p class="big" id="cnt" role="status">74</p></div></header>
 <div id="sync" class="sync" hidden></div>
-<div class="stick find"><div class="w"><div id="swapbar" class="swapbar"></div><label for="q" class="vh">חיפוש מתכון</label><input id="q" type="search" placeholder="שם, פחמימה או מספר" autocomplete="off"><div class="chips" id="chips"></div></div></div>
+<div class="stick find"><div class="w"><div id="swapbar" class="swapbar"></div><label for="q" class="vh">חיפוש מתכון</label><input id="q" type="search" placeholder="שם, פחמימה או מספר" autocomplete="off"><div class="chips" id="chips"></div><div class="sort" id="sort" role="group" aria-label="סדר המתכונים"></div></div></div>
 <main class="w" id="list"></main>
 <div class="w"><p class="foot">השלבים נכתבו מחדש בעברית עם ההתאמות שלנו, והקישור למקור ושם הצלם בתחתית כל מתכון. בריאות וקלות הם ציונים עד 10. העלות למנה לפי מחירי מדף ברמי לוי, דצמבר 2026. קלוריות וחלבון הם הערכה.</p></div>
 </div>
 <main id="rv" hidden></main>
 <footer class="by" dir="ltr" lang="en">by Ido Laluz</footer>
 <nav id="tabs" class="tabs" aria-label="ניווט"></nav>
-<script src="data.js?v=202612262344"></script>
-<script src="book-data.js?v=202612262344"></script>
-<script src="recipe-steps.js?v=202612262344"></script>
-<script src="week.js?v=202612262344"></script>
-<script src="firebase-config.js?v=202612262344"></script>
-<script src="shared.js?v=202612262344"></script>
-<script src="app.js?v=202612262344"></script>
+<script src="data.js?v=202612262351"></script>
+<script src="book-data.js?v=202612262351"></script>
+<script src="recipe-steps.js?v=202612262351"></script>
+<script src="week.js?v=202612262351"></script>
+<script src="firebase-config.js?v=202612262351"></script>
+<script src="shared.js?v=202612262351"></script>
+<script src="app.js?v=202612262351"></script>
 <script>
 {
 const CH=[['poultry','עוף והודו','מעוף טחון ועד ירכיים בתנור. רוב המנות כאן מהמטבח היפני, התאילנדי והמקסיקני.'],
@@ -60,7 +60,6 @@ const CH=[['poultry','עוף והודו','מעוף טחון ועד ירכיים 
 const CHN={poultry:'עוף',beef:'בקר',fish:'דגים',tofu:'טופו',salad:'סלט'};
 const kick=n=>B[n].kk?B[n].kk:n===15||n===18?'הודו':n===29?'כבש':CHN[B[n].ch];
 const ORDER=Object.keys(B).map(Number).sort((a,b)=>B[a].b-B[b].b);
-const num=v=>parseInt(String(v).match(/\d+/)?.[0]||'0',10);
 const g=x=>String(Math.round(x*100)/100);
 function amt(k,q,n){const it=D.items[k];if(!it)return ['',k];const lab=it[0],u=it[1];
   if(k==='spice')return [g(q)+' גרם','תבלינים, יחד: '+(ST.SP[n]||'לפי הטעם')];
@@ -71,27 +70,34 @@ function amt(k,q,n){const it=D.items[k];if(!it)return ['',k];const lab=it[0],u=i
   const W={'קופסה':['קופסה','קופסאות'],'צרור':['צרור','צרורות'],'ראש':['ראש','ראשים'],'גבעולים':['גבעול','גבעולים'],'סלסלה':['סלסלה','סלסלות'],'רביעייה':['רביעייה','רביעיות']}[u]||[u,u];
   if(q===1)return [W[0],lab];if(q===0.5)return ['חצי '+W[0],lab];if(q===0.25)return ['רבע '+W[0],lab];if(Math.abs(q-0.3)<0.01)return ['שליש '+W[0],lab];if(q===1.5)return [W[0]+' וחצי',lab];
   return [g(q)+' '+W[1],lab]}
+let sort = ''; try { sort = sessionStorage.getItem('mp-sort') || ''; } catch (e) {}
 let chap = 'all', swap = null, lastY = 0, cur = null; const doneSteps = {};
 const FILTERS = [['all', 'הכול'], ...CH.map(c => [c[0], c[1]]), ['star', 'מומלצים']];
+const SORTS = [['', 'רגיל'], ['e', 'קלות הכנה'], ['h', 'בריאות המנה']];
 const inWeek = n => !!K.state.dishes[n];
 const tile = n => { const r = R[n], b = B[n], on = inWeek(n);
-  return `<li class="tile${on ? ' on' : ''}"><a href="${swap ? '#' : '#r' + n}"${swap ? ` data-to="${n}"` : ''} data-n="${n}"><span class="ph"><img src="${b.img}" alt="" loading="lazy"></span><span class="t">${esc(b.title)}</span><span class="s">${esc(b.time)} · ${esc(r.cost)} למנה</span></a>${swap ? '' : `<button type="button" data-w="${n}" aria-pressed="${on}" aria-label="${on ? 'להוריד מהשבוע' : 'להוסיף לשבוע'}: ${esc(b.title)}">${on ? 'השבוע' : '+'}</button>`}</li>`; };
+  return `<li class="tile${on ? ' on' : ''}"><a href="${swap ? '#' : '#r' + n}"${swap ? ` data-to="${n}"` : ''} data-n="${n}"><span class="ph"><img src="${b.img}" alt="" loading="lazy"><span class="no">${n}${r.star ? ' · מומלץ' : ''}</span></span><span class="t">${esc(b.title)}</span><span class="s">${esc(r.carb)} · ${esc(b.time)} · ${esc(r.cost)} למנה${swap ? `<br>${esc(b.keep)}` : ''}</span>${scores(n)}</a>${swap ? '' : `<button type="button" data-w="${n}" aria-pressed="${on}" aria-label="${on ? 'להוריד מהשבוע' : 'להוסיף לשבוע'}: ${esc(b.title)}">${on ? 'השבוע' : '+'}</button>`}</li>`; };
 function drawList() {
   const q = $('q').value.trim();
   $('chips').innerHTML = FILTERS.map(([k, t]) => `<button type="button" data-c="${k}" aria-pressed="${k === chap}">${t}</button>`).join('');
   $('swapbar').innerHTML = swap ? `<p>בוחרים מנה במקום <b>${esc(title(swap))}</b></p><a class="tx" href="./">ביטול</a>` : '';
   const ok = n => { const r = R[n], b = B[n]; if (swap && inWeek(n)) return false; if (chap === 'star' && !r.star) return false; if (chap !== 'all' && chap !== 'star' && b.ch !== chap) return false; if (!q) return true;
     return /^\d+$/.test(q) ? String(n) === q : (b.title + ' ' + r.name + ' ' + r.carb + ' ' + b.desc + ' ' + kick(n)).includes(q); };
-  $('list').innerHTML = CH.map(([k, t]) => { const ns = ORDER.filter(n => B[n].ch === k && ok(n)); return ns.length ? `<section><h2>${t} <span>${ns.length}</span></h2><ul class="tiles">${ns.map(tile).join('')}</ul></section>` : ''; }).join('')
+  const all = ORDER.filter(ok), sec = (h, ns, intro) => ns.length ? `<section><h2>${h} <span>${ns.length}</span></h2>${intro ? `<p class="intro">${intro}</p>` : ''}<ul class="tiles">${ns.map(tile).join('')}</ul></section>` : '';
+  const other = sort === 'h' ? 'e' : 'h', name = sort === 'h' ? 'בריאות' : 'קלות הכנה';
+  $('sort').innerHTML = '<span>סדר</span>' + SORTS.map(([k, t]) => `<button type="button" data-sort="${k}" aria-pressed="${k === sort}">${t}</button>`).join(''); $('cnt').textContent = all.length === ORDER.length ? all.length : all.length + ' מתוך ' + ORDER.length;
+  // Sorted by a score, the recipes come in steps from 10 down. Inside a step the other score decides.
+  $('list').innerHTML = (sort ? [10, 9, 8, 7, 6, 5, 4, 3, 2, 1].map(v => sec(`${name} <em>${v}</em>`, all.filter(n => num(R[n][sort]) === v).sort((a, b) => num(R[b][other]) - num(R[a][other]) || B[a].b - B[b].b)))
+    : CH.map(([k, t, intro]) => sec(t, all.filter(n => B[n].ch === k), intro))).join('')
     || '<p class="none">אין מתכון כזה בספר. אפשר לחפש לפי שם, פחמימה (אורז, אטריות) או מספר.</p>';
 }
 let enter = false;
 function drawRecipe(n) {
-  const r = R[n], b = B[n], i = ORDER.indexOf(n), pv = ORDER[i - 1], nx = ORDER[i + 1], kc = r.kp.match(/\d+/g) || [], on = inWeek(n), ds = doneSteps[n] || (doneSteps[n] = new Set());
+  const r = R[n], b = B[n], i = ORDER.indexOf(n), pv = ORDER[i - 1], nx = ORDER[i + 1], on = inWeek(n), ds = doneSteps[n] || (doneSteps[n] = new Set());
   $('rv').innerHTML = `<div class="hero" style="view-transition-name:photo"><img src="${b.img}" alt="${esc(b.title)}"></div>
-  <div class="rhead${enter ? ' rin' : ''}"><div class="w"><p class="up"><a href="#">כל המתכונים</a><span>מתכון ${n}</span></p><h1>${esc(b.title)}</h1><p class="desc">${esc(b.desc)}</p>
+  <div class="rhead${enter ? ' rin' : ''}"><div class="w"><p class="up"><a href="#">כל המתכונים</a><span>מתכון ${n} · ${esc(kick(n))} · ${esc(r.carb)}</span></p><h1>${esc(b.title)}</h1><p class="desc">${r.star ? '<b class="pick">מומלץ</b> ' : ''}${esc(b.desc)}</p>
   <button type="button" class="line" data-w="${n}" aria-pressed="${on}">${on ? 'להוריד מהשבוע' : 'להוסיף לשבוע'}</button></div></div>
-  <div class="w"><dl class="facts"><div><dt>זמן</dt><dd>${esc(b.time)}</dd></div><div><dt>כמות</dt><dd>${r.p} מנות</dd></div><div><dt>עלות למנה</dt><dd>${esc(r.cost)}</dd></div><div><dt>שמירה</dt><dd>${esc(b.keep)}</dd></div><div><dt>למנה, בערך</dt><dd>${kc[0] || '?'} קלוריות, ${kc[1] || '?'} גרם חלבון</dd></div><div><dt>ציון</dt><dd>בריאות ${num(r.h)}, קלות ${num(r.e)}${String(r.h).includes('הערכה') ? ' (הערכה)' : ''}</dd></div></dl>
+  <div class="w"><div class="scores large${enter ? ' grow' : ''}">${score('בריאות', r.h, String(r.h).includes('הערכה') ? '<small>הערכה</small>' : '')}${score('קלות הכנה', r.e)}</div><dl class="facts"><div><dt>זמן</dt><dd>${esc(b.time)}</dd></div><div><dt>כמות</dt><dd>${r.p} מנות</dd></div><div><dt>עלות למנה</dt><dd>${esc(r.cost)}<small>כ-${Math.round(r.tot)} ₪ ל-${r.p} מנות</small></dd></div><div><dt>שמירה</dt><dd>${esc(b.keep)}</dd></div><div><dt>למנה, בערך</dt><dd>${kcal(n)}</dd></div></dl>
   <div class="cook"><section><h2>מצרכים</h2><ul class="ing">${r.it.map(([k, q]) => { const [a, l] = amt(k, q, n); return `<li><b>${esc(a)}</b><span>${esc(l)}</span></li>`; }).join('')}</ul></section>
   <section><h2>הכנה</h2><ol class="steps">${(ST.S[n] || []).map((s, j) => `<li><button type="button" data-step="${j}" aria-pressed="${ds.has(j)}">${esc(s)}</button></li>`).join('')}</ol>${b.note ? `<p class="packn"><b>אריזה וחימום.</b> ${esc(b.note)}</p>` : ''}</section></div>
   <p class="foot">${esc(b.cred)}. <a href="${esc(b.src)}" target="_blank" rel="noopener">למתכון המקורי</a>${b.est ? `<br>מחיר משוער: ${esc(b.est)}` : ''}</p>
@@ -113,6 +119,16 @@ document.addEventListener('click', e => {
   const s = e.target.closest('[data-step]'); if (s) { const j = +s.dataset.step, set = doneSteps[cur]; set.has(j) ? set.delete(j) : set.add(j); s.setAttribute('aria-pressed', set.has(j)); }
 });
 $('q').addEventListener('input', drawList);
+// Dishes that are on the screen before and after a new order fly to their new place.
+$('sort').addEventListener('click', e => {
+  const b = e.target.closest('[data-sort]'); if (!b || b.dataset.sort === sort) return;
+  sort = b.dataset.sort; try { sessionStorage.setItem('mp-sort', sort); } catch (x) {}
+  const name = () => document.querySelectorAll('.tile').forEach(t => { const r = t.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) t.style.viewTransitionName = 'tile-' + t.querySelector('a').dataset.n; });
+  name();
+  const v = swapView(() => { drawList(); const top = $('list').getBoundingClientRect().top + scrollY - document.querySelector('.find').offsetHeight + 60; if (scrollY > top) scrollTo(0, top); name(); });
+  const clear = () => document.querySelectorAll('.tile').forEach(t => { t.style.viewTransitionName = ''; });
+  if (v) v.finished.finally(clear); else clear();
+});
 // The photo travels between the list and the recipe. A swipe back already has its own animation on the phone.
 const tileImg = n => document.querySelector(`.tile a[data-n="${n}"] .ph`);
 let own = false;

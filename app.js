@@ -7,6 +7,11 @@ const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&a
 const round = (v, n = 2) => +v.toFixed(n);
 const nis = v => (v < 100 ? round(v, 1) : Math.round(v)) + ' ₪';
 const title = n => B[n] ? B[n].title : R[n] ? R[n].name : '';
+// Health and ease, 1 to 10, as they were set for the book.
+const num = v => parseInt((String(v).match(/\d+/) || ['0'])[0], 10);
+const kcal = n => { const m = R[n].kp.match(/\d+/g) || []; return `${m[0] || '?'} קלוריות, ${m[1] || '?'} גרם חלבון`; };
+const score = (name, v, more) => `<span class="score"><span>${name}<span class="vh">: ${num(v)} מתוך 10</span></span><i style="--v:${num(v)}" aria-hidden="true"></i><b aria-hidden="true">${num(v)}</b>${more || ''}</span>`;
+const scores = n => `<span class="scores">${score('בריאות', R[n].h)}${score('קלות', R[n].e)}</span>`;
 const two = v => String(v).padStart(2, '0');
 const when = t => { const d = new Date(t), n = new Date(); return d.toDateString() === n.toDateString() ? d.getHours() + ':' + two(d.getMinutes()) : d.getDate() + '.' + (d.getMonth() + 1); };
 const who = u => (u && K.state.people[u]) || '';
@@ -46,8 +51,8 @@ const unitQ = (q, u) => u === 'גרם' && q >= 1000 ? round(q / 1000) + ' ק"ג'
 function basket(s = K.state) {
   const m = {};
   for (const n of dishes(s)) for (const [k, q] of R[n].it) { const e = m[k] = m[k] || { q: 0, by: [] }; e.q += q; if (!e.by.includes(n)) e.by.push(n); }
-  const st = storeOf('shop', s), sum = { left: 0, all: 0, items: 0, todo: 0 };
-  for (const k in m) { const b = m[k].b = buy(k, m[k].q, st, s); m[k].have = s.have[k]; sum.items++; sum.all += b.cost || 0; if (!m[k].have) { sum.todo++; sum.left += b.cost || 0; } }
+  const st = storeOf('shop', s), sum = { left: 0, all: 0, used: 0, items: 0, todo: 0, none: [] };
+  for (const k in m) { const b = m[k].b = buy(k, m[k].q, st, s); m[k].have = s.have[k]; m[k].used = m[k].q * D.items[k][3]; sum.items++; sum.all += b.cost || 0; sum.used += m[k].used; if (b.cost == null) sum.none.push(D.items[k][0]); if (!m[k].have) { sum.todo++; sum.left += b.cost || 0; } }
   return { m, sum };
 }
 const extras = (s = K.state) => Object.entries(s.extra).map(([id, x]) => ({ id, ...x })).sort((a, b) => a.o - b.o);

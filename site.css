@@ -75,7 +75,8 @@ input:not([type=checkbox]),select{min-height:48px;border:2px solid var(--ink);ba
 .left>span{font-size:13.5px;color:var(--mut)}
 
 .list section{padding-top:28px}
-.list section h2{padding-bottom:6px}
+.list section h2{padding-bottom:6px;display:flex;align-items:baseline}
+#list.list>section h2>span{margin-inline-start:auto;font:600 16px/1 var(--body);color:var(--mut);font-variant-numeric:tabular-nums}
 .row{display:grid;grid-template-columns:minmax(0,1fr) auto;border-top:1px solid var(--line)}
 .rows li:last-child{border-bottom:1px solid var(--line)}
 .row label{display:grid;grid-template-columns:30px minmax(0,1fr);column-gap:14px;align-content:center;min-height:64px;padding:9px 0;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -127,7 +128,7 @@ input:not([type=checkbox]),select{min-height:48px;border:2px solid var(--ink);ba
 .dish .ph{aspect-ratio:4/3;margin-inline:-18px;overflow:hidden}
 .dish .ph img{height:100%}
 .dish h2{font-size:46px;line-height:.9;padding:14px 0 6px;text-wrap:balance}
-.dish p{color:var(--mut)}.dish p b{color:var(--ink);margin-inline-end:4px}
+.dish .info{padding-top:6px}.dish p{color:var(--mut)}.dish p b{color:var(--ink);margin-inline-end:4px}
 .do{display:flex;gap:24px;align-items:center}
 .do a{min-height:44px;display:flex;align-items:center;font-weight:600;text-underline-offset:4px;text-decoration-thickness:1px}
 .more{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center;padding-top:28px;margin-top:20px;border-top:3px solid var(--ink)}
@@ -135,7 +136,14 @@ input:not([type=checkbox]),select{min-height:48px;border:2px solid var(--ink);ba
 
 /* the book */
 .find .w{padding-top:12px}
-.find input{border-color:var(--ink)}
+/* the search row scrolls away, the category and the order stay in reach */
+.find{top:-60px}
+.find .w{display:flex;flex-direction:column}
+.find input{order:-1}
+.sort{display:flex;align-items:center;gap:6px;padding:8px 0 10px;border-top:1px solid var(--line)}
+.sort span{color:var(--mut);font-size:15px;margin-inline-end:auto}
+.sort button{min-height:40px;padding:0 13px;font-weight:600;font-size:15px;border:2px solid var(--line);transition:background-color .2s,border-color .2s}
+.sort button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
 .chips{display:flex;gap:20px;overflow-x:auto;scrollbar-width:none;margin-inline:-18px;padding-inline:18px}
 .chips::-webkit-scrollbar{display:none}
 .chips button{flex:none;min-height:46px;color:var(--mut);font-weight:500;border-bottom:4px solid transparent}
@@ -149,7 +157,22 @@ input:not([type=checkbox]),select{min-height:48px;border:2px solid var(--ink);ba
 @media(min-width:700px){.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .tile{position:relative}
 .tile a{display:block;color:var(--ink);text-decoration:none}
-.tile .ph{display:block;aspect-ratio:1;overflow:hidden}
+.tile .ph{display:block;aspect-ratio:1;overflow:hidden;position:relative}
+.tile .no{position:absolute;inset-block-end:0;inset-inline-start:0;background:#fff;padding:3px 8px 2px;font-weight:600;font-size:14px;line-height:1.3}
+.intro{color:var(--mut);padding-bottom:16px;max-width:60ch}
+#list>section h2 em{font:700 34px/1 var(--body);letter-spacing:-.03em}
+
+/* health and ease out of ten, the same drawing in the list, the week and the recipe */
+.scores{display:grid;gap:3px;padding-top:7px}
+.score{display:grid;grid-template-columns:3.1em minmax(0,1fr) 1.3em;align-items:center;gap:8px;font-size:14px;line-height:1.3}
+.score i{height:8px;--cut:repeating-linear-gradient(to left,#000 0 calc(10% - 2px),#0000 0 10%);background:linear-gradient(to left,var(--green) calc(var(--v)*10%),var(--line) 0);-webkit-mask:var(--cut);mask:var(--cut)}
+.score b{font-size:16px;text-align:end;font-variant-numeric:tabular-nums}
+.dish .scores{max-width:340px}
+.scores.large{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px 22px;padding:24px 0 10px}
+.large .score{grid-template-columns:minmax(0,1fr) auto;gap:8px;font-size:17px;font-weight:600}
+.large .score i{grid-area:2/1/3/3;height:16px}
+.large .score b{grid-area:1/2;font-size:36px;line-height:.9;letter-spacing:-.03em}
+.large .score small{grid-area:3/1;font-weight:400;color:var(--mut);font-size:14px}
 .tile .ph img{height:100%}
 .tile .t{display:block;font-weight:600;line-height:1.3;padding-top:8px;text-wrap:balance}
 .tile .s{display:block;font-size:14px;color:var(--mut)}
@@ -195,6 +218,8 @@ input:not([type=checkbox]),select{min-height:48px;border:2px solid var(--ink);ba
 .facts div{padding:10px 0;border-bottom:1px solid var(--line)}
 .facts dt{font-size:14px;color:var(--mut)}
 .facts dd{font-weight:600;line-height:1.35}
+.facts dd small{display:block;font-weight:400;font-size:14px;color:var(--mut)}
+.pick{background:var(--sun);color:var(--ink);padding:1px 8px;margin-inline-end:4px}
 .cook h2{font-size:46px;padding:36px 0 10px}
 .ing li{display:grid;grid-template-columns:6.4em minmax(0,1fr);gap:12px;padding:11px 0;border-top:1px solid var(--line);font-size:18px}
 .steps{counter-reset:s}
@@ -290,6 +315,11 @@ input:not([type=checkbox]),select{min-height:48px;border:2px solid var(--ink);ba
 .steps button[aria-pressed=true]::before{transform:scale(.72) rotate(-8deg)}
 .rin h1,.rin .desc{animation:up .5s .12s var(--glide) both}
 .rin .desc{animation-delay:.2s}
+/* the ten steps fill one by one */
+.grow .score i{animation:fill .7s .25s steps(10,end) backwards}
+.grow .score+.score i{animation-delay:.4s}
+@property --v{syntax:'<number>';inherits:false;initial-value:0}
+@keyframes fill{from{--v:0}}
 @keyframes up{from{transform:translateY(34px);opacity:0}}
 
 /* scroll-led photographs, on the compositor only */
