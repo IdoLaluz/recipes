@@ -52,7 +52,7 @@ let msg = '', pick = null, undo = null, ready = null;
 const count = (n, one, many) => n === 1 ? one : n + ' ' + many;
 function show() {
   $('backup').innerHTML = `<h2>גיבוי</h2><p>כל ההיסטוריה, הרשימות והמחירים בקובץ אחד, ששומרים באייפון או ב-iCloud.</p>
-  ${pick ? `<div class="load"><p><b>עותק מ-${dm(new Date(pick.f.at))}, ${when(pick.f.at)}</b><br>${[count(Object.keys(pick.f.past).length, 'קנייה אחת', 'קניות'), count(Object.keys(pick.f.extra).length, 'פריט אחד לבית', 'פריטים לבית')].join(', ')}</p>
+  ${pick ? `<div class="load"><p><b>עותק מ-${dm(new Date(pick.f.at))}, ${new Date(pick.f.at).toLocaleTimeString('he-IL', { hour: '2-digit', minute: '2-digit' })}</b><br>${[count(Object.keys(pick.f.past).length, 'קנייה אחת', 'קניות'), count(Object.keys(pick.f.extra).length, 'פריט אחד לבית', 'פריטים לבית')].join(', ')}</p>
     <p>ההשלמות לבית${pick.p.same ? ', המנות והסימונים' : ''} יוחלפו במה שיש בקובץ, אצל שניכם. ${pick.p.add.past || pick.p.add.prices ? `יתווספו מהקובץ: ${[pick.p.add.past && count(pick.p.add.past, 'קנייה אחת בהיסטוריה', 'קניות בהיסטוריה'), pick.p.add.prices && count(pick.p.add.prices, 'מחיר אחד', 'מחירים')].filter(Boolean).join(', ')}.` : 'בהיסטוריה ובמחירים לא חסר כלום.'}${pick.p.same ? '' : ' המנות והסימונים של השבוע לא ישתנו, כי העותק משבוע אחר.'}</p>
     <button type="button" class="go" data-bk="load">להחליף ולטעון</button><button type="button" class="tx" data-bk="no">ביטול</button></div>`
   : `<button type="button" class="go" data-bk="save">${ready ? 'הקובץ מוכן, לשמור' : 'גיבוי לקובץ'}</button><label class="line">טעינה מגיבוי<input type="file" id="bkF" class="vh" accept=".json,.txt,application/json,text/plain"></label>`}
