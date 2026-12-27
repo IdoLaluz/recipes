@@ -75,6 +75,7 @@ function actText(a) {
     case 'price': return 'מחיר חדש: ' + a[1]; case 'price-': return 'המחיר של ' + a[1] + ' חזר למקור';
     case 'store': return 'קונים ב' + (stores()[a[1]] || 'חנות אחרת'); case 'paid': return 'סומן מי שילם'; case 'paid-': return 'סימון התשלום ירד';
     case 'saved': return 'נשמרה קנייה ב' + a[1]; case 'fix': return 'הקנייה נפתחה לתיקון'; case 'new': return 'קנייה חדשה'; case 'past-': return 'נמחקה קנייה מההיסטוריה';
+    case 'backup': return 'נטען גיבוי'; case 'backup-': return 'טעינת הגיבוי בוטלה';
     case 'name': return 'הצטרפות לרשימה'; case 'start': return 'הרשימה המשותפת נפתחה';
   } return '';
 }

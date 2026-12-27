@@ -156,14 +156,16 @@ function listen() {
   listenPast();
 }
 // Only the history page reads the finished purchases.
-let pastMax = 0;
+let pastMax = 0, pastAll = false;
 function listenPast() {
   if (!pastMax || !user || !unsub) return;
   if (unsubPast) unsubPast();
+  pastAll = false;
   unsubPast = fb.onSnapshot(fb.query(fb.collection(ref, 'past'), fb.orderBy('t', 'desc'), fb.limit(pastMax)), q => {
     if (q.metadata.fromCache && q.empty) return;
     const before = canon(S.past), got = {};
     q.forEach(d => { got[d.id] = d.data(); });
+    if (!q.metadata.fromCache) pastAll = Object.keys(got).length < pastMax;
     S.past = got; overlay(S); persistPast();
     if (canon(S.past) !== before) emit();
   }, fail);
@@ -184,7 +186,7 @@ function loadSdk(n = 0) {
   if (window.KitchenFB) return Promise.resolve(window.KitchenFB);
   return new Promise((ok, no) => {
     const s = document.createElement('script');
-    s.src = cfg.sdk || 'vendor/firebase.js?v=13.5.1b' + (n ? '&r=' + n : '');
+    s.src = cfg.sdk || 'vendor/firebase.js?v=13.5.1c' + (n ? '&r=' + n : '');
     s.onload = () => window.KitchenFB ? ok(window.KitchenFB) : no(new Error('sdk'));
     s.onerror = () => no(new Error('sdk'));
     document.head.appendChild(s);
@@ -248,6 +250,9 @@ window.Kitchen = {
   week: () => week,
   commit, stamp, closePaid, pastId,
   history(n) { pastMax = n; listenPast(); },
+  // Whether the history in memory is all of it, and all of it from the server for a backup.
+  get pastAll() { return pastAll; },
+  async allPast() { const q = await fb.getDocsFromServer(fb.collection(ref, 'past')), o = {}; q.forEach(d => { o[d.id] = d.data(); }); return o; },
   id: () => 'x' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
   subscribe: f => subs.push(f),
   signIn: (email, pw) => fb.signInWithEmailAndPassword(auth, email, pw),

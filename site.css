@@ -203,6 +203,13 @@ input:not([type=checkbox]),select{min-height:48px;border:2px solid var(--ink);ba
 .slip .not{color:var(--mut);font-size:15px;padding-top:12px}
 @media(min-width:700px){.ate b{padding:0}.ate{margin-inline:0;gap:12px;grid-auto-columns:minmax(0,1fr)}.ate .ph{aspect-ratio:16/9}}
 
+.safe{margin-top:44px;border-top:3px solid var(--ink);padding-top:22px;display:grid;gap:14px}
+.safe p{color:var(--mut)}.safe b{color:var(--ink)}
+.safe .go,.safe .line{min-height:56px;font-size:18px;width:100%;cursor:pointer}
+.safe .line:focus-within{outline:3px solid var(--sun);outline-offset:2px}
+.load{background:var(--wash);padding:16px;display:grid;gap:12px;animation:up .3s var(--glide)}
+.safe [role=status]{color:var(--ink);font-weight:600}.safe [role=status]:empty{display:none}
+
 /* a recipe, read at arm's length */
 .hero{aspect-ratio:4/3;max-height:62vh;width:100%;overflow:hidden}
 .hero img{height:100%}
