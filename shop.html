@@ -74,7 +74,7 @@ start(() => {
   $('list').innerHTML = keys.length ? D.order.map(s => {
     const all = keys.filter(k => D.items[k][2] === s), ks = all.filter(k => !hide || !m[k].have).sort((a, b) => D.items[a][0].localeCompare(D.items[b][0], 'he'));
     return ks.length ? `<section><h2>${esc(D.sec[s])}${all.every(k => m[k].have) ? star(all.includes(fx.just) || all.includes(fx.theirs)) : ''}<span>${Math.round(all.reduce((a, k) => a + (m[k].b.cost || 0), 0))} ₪</span></h2><ul class="rows">${ks.map(k => row(k, m[k])).join('')}</ul></section>` : '';
-  }).join('') + (hide && !sum.todo ? '<p class="none">הכול סומן.</p>' : '') : '<p class="none">אין מנות לשבוע הזה, אז אין מה לקנות. <a href="./">לבחירת מנות</a></p>';
+  }).join('') + (hide && !sum.todo ? '<p class="none">הכול סומן.</p>' : '') : '<p class="none">אין מנות לשבוע הזה, אז אין מה לקנות. <a href="week.html">לבחירת מנות</a></p>';
   $('till').innerHTML = keys.length ? till('shop', sum.all, done) : '';
   $('foot').innerHTML = keys.length ? `כל הסל: ${Math.round(sum.all)} ₪ על אריזות שלמות. מתוכם כ-${Math.round(sum.used)} ₪ נכנסים ל-${dishes().reduce((a, n) => a + R[n].p, 0)} מנות, והשאר נשאר בבית לפעם הבאה.${sum.none.length ? ` לא בסכום, כי אין להם מחיר: ${esc(sum.none.join(', '))}.` : ''} ` : '';
 });
