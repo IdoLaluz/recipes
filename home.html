@@ -31,7 +31,7 @@
 <title>השלמות לבית</title>
 <link rel="preload" href="fonts/karantina-hebrew.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="expect" href="#end" blocking="render">
-<link rel="stylesheet" href="site.css?v=202612301820">
+<link rel="stylesheet" href="site.css?v=202701011118">
 </head>
 <body data-page="home">
 <header class="top"><div class="w"><h1>השלמות לבית</h1></div></header>
@@ -40,31 +40,33 @@
 <main class="w">
 <div id="nst"></div>
 <form id="add" class="add"><label for="ai" class="vh">מה חסר בבית?</label><input id="ai" type="text" placeholder="מה חסר בבית?" autocomplete="off" enterkeyhint="done" maxlength="60"><button class="go">הוספה</button></form>
+<p id="pm" class="pm" role="status"></p>
 <div id="list" class="list"></div>
 <p id="kept" class="kept" role="status"></p>
 <div id="till"></div>
 </main>
 <footer class="by" dir="ltr" lang="en">by Ido Laluz</footer>
 <nav id="tabs" class="tabs" aria-label="ניווט"></nav>
-<script src="data.js?v=202612301820"></script>
-<script src="book-data.js?v=202612301820"></script>
-<script src="recipe-steps.js?v=202612301820"></script>
-<script src="week.js?v=202612301820"></script>
-<script src="firebase-config.js?v=202612301820"></script>
-<script src="shared.js?v=202612301820"></script>
-<script src="app.js?v=202612301820"></script>
+<script src="data.js?v=202701011118"></script>
+<script src="book-data.js?v=202701011118"></script>
+<script src="recipe-steps.js?v=202701011118"></script>
+<script src="week.js?v=202701011118"></script>
+<script src="firebase-config.js?v=202701011118"></script>
+<script src="shared.js?v=202701011118"></script>
+<script src="app.js?v=202701011118"></script>
+<script src="prices.js?v=202701011118"></script>
 <script>
 {
 start(() => {
   const X = extras(), st = storeOf('home'), todo = X.filter(x => !x.d), P = x => own(st, homeKey(x.n));
   const left = todo.reduce((a, x) => a + (P(x) ? P(x).p : 0), 0), miss = todo.filter(x => !P(x)).length;
-  $('head').innerHTML = `${storeSelect('home')}<p class="left">${left ? `<b class="roll" data-roll="home">${Math.round(left)} ₪</b>` : ''}<span>${todo.length ? (todo.length === 1 ? 'עוד פריט אחד' : 'עוד ' + todo.length + ' פריטים') + (left && miss ? `, ${miss} בלי מחיר` : '') : ''}</span></p>`;
-  $('nst').innerHTML = storeForm('home');
+  $('head').innerHTML = `${storeSelect('home')}${priceBtn()}<p class="left">${left ? `<b class="roll" data-roll="home">${Math.round(left)} ₪</b>` : ''}<span>${todo.length ? (todo.length === 1 ? 'עוד פריט אחד' : 'עוד ' + todo.length + ' פריטים') + (left && miss ? `, ${miss} בלי מחיר` : '') : ''}</span></p>`;
+  $('nst').innerHTML = storeForm('home'); if ($('pm').textContent !== pText) $('pm').textContent = pText;
   $('list').innerHTML = X.length ? `<ul class="rows">${[...todo, ...X.filter(x => x.d)].map(x => {
     const k = homeKey(x.n), open = ed && ed.l === 'home' && ed.k === k, p = P(x);
-    return `<li class="row${x.d ? ' done' : ''}${mark(x.id)}"><label><input type="checkbox" data-k="${x.id}"${x.d ? ' checked' : ''}><span class="nm">${esc(x.n)}</span>${who(x.u) ? `<span class="q">${esc(who(x.u))}</span>` : ''}</label>
+    return `<li class="row${x.d ? ' done' : ''}${mark(x.id)}"><label><input type="checkbox" data-k="${x.id}"${x.d ? ' checked' : ''}><span class="nm">${esc(x.n)}</span>${who(x.u) || (p && p.c) ? `<span class="q">${esc([who(x.u), p && p.c && p.g, p && p.c && p.q > 1 && p.q + ' × ' + money(round(p.p / p.q))].filter(Boolean).join(' · '))}</span>` : ''}</label>
     <button type="button" class="pr${p ? ' own' : ''}" data-price="${x.id}" aria-expanded="${!!open}" aria-label="מחיר ${esc(x.n)}">${p ? nis(p.p) : 'מחיר?'}</button>
-    ${open ? priceForm('home', k, x.n, 'סך הכול', null, `<button type="button" class="tx bad" data-del="${x.id}">למחוק מהרשימה</button>`) : ''}</li>`; }).join('')}</ul>`
+    ${open ? priceForm('home', k, x.n, 'סך הכול', null, `<button type="button" class="tx" data-find="${x.id}">${p && p.c ? 'להחליף מוצר' : 'לבחור מוצר מהחנות'}</button><button type="button" class="tx bad" data-del="${x.id}">למחוק מהרשימה</button>`) : ''}</li>`; }).join('')}</ul>`
     : '<p class="none">אין כרגע מה להשלים. כל מה שנגמר במהלך השבוע נכנס לכאן, בנפרד מהקניות למתכונים.</p>';
   $('till').innerHTML = X.length ? till('home', X.reduce((a, x) => a + (x.d && P(x) ? P(x).p : 0), 0), X.some(x => x.d)) : '';
   $('kept').innerHTML = Date.now() - savedAt < 20000 ? 'הקנייה נשמרה. <a href="history.html">לראות בהיסטוריה</a>' : '';
