@@ -28,8 +28,10 @@ const dropDish = n => K.commit([[['dishes', String(n)], null]], ['dish-', n]);
 const swapDish = (from, to) => K.commit([[['dishes', String(from)], null], [['dishes', String(to)], { o: (K.state.dishes[from] || { o: Date.now() }).o }]], ['swap', from, to]);
 
 /* prices: the site's price is Rami Levy's; a price typed by hand is kept per store */
-const BASE_STORES = { rl: 'רמי לוי', sh: 'שופרסל', oa: 'אושר עד' };
-const stores = (s = K.state) => ({ ...BASE_STORES, ...Object.fromEntries(Object.entries(s.stores).map(([k, v]) => [k, v.n])) });
+const BASE_STORES = { rl: 'רמי לוי', sh: 'שופרסל', uv: 'יוניברס', oa: 'אושר עד' };
+const isUv = n => /יונ[יו]?ברס/.test(n);
+// Someone may have added יוניברס by hand before it was built in. Then theirs, with its prices, is the one shown.
+const stores = (s = K.state) => { const o = { ...BASE_STORES, ...Object.fromEntries(Object.entries(s.stores).map(([k, v]) => [k, v.n])) }; if (Object.values(s.stores).some(v => isUv(v.n)) && !s.prices.uv && s.home.s !== 'uv' && s.shop.s !== 'uv') delete o.uv; return o; };
 const storeOf = (l, s = K.state) => stores(s)[s[l].s] ? s[l].s : 'rl';
 const own = (st, k, s = K.state) => (s.prices[st] || {})[k];
 const homeKey = t => '~' + t.trim().replace(/\s+/g, ' ').slice(0, 60);
@@ -72,7 +74,7 @@ function actText(a) {
     case 'clear': return 'הסימונים נוקו'; case 'dish+': return 'נוספה מנה: ' + title(a[1]); case 'dish-': return 'ירדה מנה: ' + title(a[1]);
     case 'swap': return title(a[2]) + ' במקום ' + title(a[1]); case 'suggest': return 'חזרה להצעה לשבת'; case 'week': return 'הצעה חדשה לשבת';
     case 'x+': return 'נוסף לבית: ' + a[1]; case 'x-': return 'נמחק מהבית: ' + a[1]; case 'xd+': return 'סימון: ' + a[1]; case 'xd-': return 'ביטול סימון: ' + a[1]; case 'xclear': return 'הרשימה לבית נוקתה ממה שנקנה';
-    case 'price': return 'מחיר חדש: ' + a[1]; case 'price-': return 'המחיר של ' + a[1] + ' חזר למקור';
+    case 'price': return 'מחיר חדש: ' + a[1]; case 'prices': return a[1] === 1 ? 'מחיר אחד עודכן' : a[1] + ' מחירים עודכנו'; case 'price-': return 'המחיר של ' + a[1] + ' חזר למקור';
     case 'store': return 'קונים ב' + (stores()[a[1]] || 'חנות אחרת'); case 'paid': return 'סומן מי שילם'; case 'paid-': return 'סימון התשלום ירד';
     case 'saved': return 'נשמרה קנייה ב' + a[1]; case 'fix': return 'הקנייה נפתחה לתיקון'; case 'new': return 'קנייה חדשה'; case 'past-': return 'נמחקה קנייה מההיסטוריה';
     case 'backup': return 'נטען גיבוי'; case 'backup-': return 'טעינת הגיבוי בוטלה';

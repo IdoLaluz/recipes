@@ -25,7 +25,7 @@ function read(text) {
     have: each(j.have, v => isMap(v) && by(v)),
     extra: each(j.extra, v => isMap(v) && str(v.n) && { n: str(v.n, 60), d: v.d ? 1 : 0, o: num1(v.o, 0), ...by(v) }),
     stores: each(j.stores, v => isMap(v) && str(v.n) && { n: str(v.n, 30) }),
-    prices: each(j.prices, m => isMap(m) && each(m, v => isMap(v) && num1(v.p) > 0 && { p: v.p, ...by(v) })),
+    prices: each(j.prices, m => isMap(m) && each(m, v => isMap(v) && num1(v.p) > 0 && { p: v.p, ...(typeof v.c === 'string' && /^\d{1,20}$/.test(v.c) ? { c: v.c, g: String(v.g || '').slice(0, 40), ...(num1(v.q) > 1 ? { q: v.q } : {}) } : {}), ...by(v) })),
     people: each(j.people, v => str(v, 20)),
     past: each(j.past, v => isMap(v) && /^(shop|home)$/.test(v.l) && num1(v.t) && /^\d{4}-\d\d-\d\d$/.test(v.w) && {
       l: v.l, u: str(v.u), a: num1(v.a), t: v.t, sn: str(v.sn), w: v.w, d: (Array.isArray(v.d) ? v.d : []).filter(n => R[n]).map(Number),
