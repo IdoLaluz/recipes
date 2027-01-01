@@ -1,4 +1,4 @@
-// The "עדכון מחיר" button of the home list: looks each item up in the day's price file of the chosen store.
+// The "עדכון מחיר" button of the home list: looks each item up in the weekly price file of the chosen store (tools/prices.py).
 // The first time, the person picks the product. Its barcode is kept with the price, so later one press refreshes it.
 // A price typed by hand has no barcode and is never replaced here.
 const PRICE_BASE = 'https://raw.githubusercontent.com/IdoLaluz/recipes/prices/';
@@ -57,7 +57,7 @@ const qty = (st, name) => { const o = own(st, homeKey(name)); return o && o.c ? 
 /* the button */
 let pBusy = false, pText = '';
 const priceBtn = () => `<button type="button" class="upd" id="updB"${pBusy || !extras().length ? ' disabled' : ''}>${pBusy ? 'בודק מחירים' : 'עדכון מחיר'}</button>`;
-const day = at => dm(new Date(at));
+const day = at => { const [, m, d] = at.slice(0, 10).split('-'); return +d + '.' + +m; };
 async function openStore(st) {
   const name = stores()[st];
   if (!fileOf(st)) { pText = `אין מחירים ל${name}. אפשר לעדכן בשופרסל, ביוניברס, ברמי לוי ובאושר עד.`; draw(); return null; }
@@ -74,7 +74,7 @@ async function update() {
   }
   if (list.length) K.commit(list, ['prices', list.length, st]);
   const picked = ask.length ? await chooser(st, F, ask) : 0, n = list.length + picked, left = extras().filter(x => !x.d && !own(st, homeKey(x.n))).map(x => x.n);
-  pText = [n ? `${n === 1 ? 'מחיר אחד עודכן' : n + ' מחירים עודכנו'} לפי ${stores()[st]}, נכון ל-${day(F.at)}.` : hand ? '' : 'לא עודכנו מחירים.', hand ? (hand === 1 ? 'מחיר אחד שהוקלד ביד נשאר.' : hand + ' מחירים שהוקלדו ביד נשארו.') : '', left.length ? (left.length > 3 ? `עוד ${left.length} פריטים בלי מחיר.` : `בלי מחיר: ${left.join(', ')}.`) : ''].filter(Boolean).join(' ');
+  pText = [n ? `${n === 1 ? 'מחיר אחד עודכן' : n + ' מחירים עודכנו'} לפי ${stores()[st]}, מחירים מ-${day(F.at)}.` : hand ? '' : 'לא עודכנו מחירים.', hand ? (hand === 1 ? 'מחיר אחד שהוקלד ביד נשאר.' : hand + ' מחירים שהוקלדו ביד נשארו.') : '', left.length ? (left.length > 3 ? `עוד ${left.length} פריטים בלי מחיר.` : `בלי מחיר: ${left.join(', ')}.`) : ''].filter(Boolean).join(' ');
   draw();
 }
 
@@ -92,7 +92,7 @@ function chooser(st, F, queue) {
     const show = () => {
       if (i >= queue.length) return end();
       const x = queue[i], { base } = amount(x.n);
-      dlg.innerHTML = `<div class="pkT"><p>${queue.length > 1 ? `${i + 1} מתוך ${queue.length} · ` : ''}${esc(stores()[st])}</p><button type="button" class="tx" data-end>סגירה</button><h2 id="pkH" tabindex="-1">${esc(x.n)}</h2>
+      dlg.innerHTML = `<div class="pkT"><p>${queue.length > 1 ? `${i + 1} מתוך ${queue.length} · ` : ''}${esc(stores()[st])}, מחירים מ-${day(F.at)}</p><button type="button" class="tx" data-end>סגירה</button><h2 id="pkH" tabindex="-1">${esc(x.n)}</h2>
         <label class="vh" for="pkI">חיפוש מוצר</label><input id="pkI" type="search" autocomplete="off" enterkeyhint="search" value="${esc(base)}"></div><div class="pkL" aria-live="polite">${rows(base)}</div><button type="button" class="pkS" data-skip>${queue.length > 1 ? 'לדלג על הפריט הזה' : 'בלי לבחור'}</button>`;
       dlg.querySelector('.pkL').scrollTop = 0; if (dlg.open) dlg.querySelector('h2').focus();
     };
