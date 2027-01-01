@@ -108,6 +108,7 @@ function chooser(st, F, queue) {
   });
 }
 const money = v => (Number.isInteger(v) ? v : v.toFixed(2)) + ' ₪';
+document.addEventListener('change', e => { if (e.target.dataset && e.target.dataset.store === 'home' && pText) { pText = ''; draw(); } });
 document.addEventListener('click', async e => {
   if (e.target.id === 'updB') return update();
   const f = e.target.closest('[data-find]'); if (!f) return;
