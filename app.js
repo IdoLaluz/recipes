@@ -62,7 +62,7 @@ const extras = (s = K.state) => Object.entries(s.extra).map(([id, x]) => ({ id, 
 /* tab bar */
 function drawTabs() {
   const page = document.body.dataset.page, b = basket().sum.todo, h = extras().filter(x => !x.d).length;
-  const T = [['week', './', 'השבוע', 0], ['shop', 'shop.html', 'קניות', dishes().length ? b : 0], ['home', 'home.html', 'לבית', h], ['book', 'book.html', 'מתכונים', 0], ['past', 'history.html', 'היסטוריה', 0]];
+  const T = [['week', 'week.html', 'השבוע', 0], ['shop', 'shop.html', 'קניות', dishes().length ? b : 0], ['home', 'home.html', 'לבית', h], ['book', 'book.html', 'מתכונים', 0], ['past', 'history.html', 'היסטוריה', 0]];
   $('tabs').innerHTML = T.map(([p, href, t, n]) => `<a href="${href}"${p === page ? ' aria-current="page"' : ''}>${t}${n ? ` <b class="roll" data-roll="tab-${p}">${n}</b>` : ''}</a>`).join('');
 }
 

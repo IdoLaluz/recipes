@@ -80,7 +80,7 @@ const tile = n => { const r = R[n], b = B[n], on = inWeek(n);
 function drawList() {
   const q = $('q').value.trim();
   $('chips').innerHTML = FILTERS.map(([k, t]) => `<button type="button" data-c="${k}" aria-pressed="${k === chap}">${t}</button>`).join('');
-  $('swapbar').innerHTML = swap ? `<p>בוחרים מנה במקום <b>${esc(title(swap))}</b></p><a class="tx" href="./">ביטול</a>` : '';
+  $('swapbar').innerHTML = swap ? `<p>בוחרים מנה במקום <b>${esc(title(swap))}</b></p><a class="tx" href="week.html">ביטול</a>` : '';
   const ok = n => { const r = R[n], b = B[n]; if (swap && inWeek(n)) return false; if (chap === 'star' && !r.star) return false; if (chap !== 'all' && chap !== 'star' && b.ch !== chap) return false; if (!q) return true;
     return /^\d+$/.test(q) ? String(n) === q : (b.title + ' ' + r.name + ' ' + r.carb + ' ' + b.desc + ' ' + kick(n)).includes(q); };
   const all = ORDER.filter(ok), sec = (h, ns, intro) => ns.length ? `<section><h2>${h} <span>${ns.length}</span></h2>${intro ? `<p class="intro">${intro}</p>` : ''}<ul class="tiles">${ns.map(tile).join('')}</ul></section>` : '';
@@ -114,7 +114,7 @@ start(() => { if (!ready) return; const s = Object.keys(K.state.dishes).join(); 
 ready = true; sig = Object.keys(K.state.dishes).join();
 document.addEventListener('click', e => {
   const c = e.target.closest('[data-c]'); if (c) { chap = c.dataset.c; drawList(); return; }
-  const t = e.target.closest('[data-to]'); if (t) { e.preventDefault(); t.querySelector('.ph').style.viewTransitionName = 'dish-' + t.dataset.to; swapDish(swap, +t.dataset.to); location.href = './'; return; }
+  const t = e.target.closest('[data-to]'); if (t) { e.preventDefault(); t.querySelector('.ph').style.viewTransitionName = 'dish-' + t.dataset.to; swapDish(swap, +t.dataset.to); location.href = 'week.html'; return; }
   const w = e.target.closest('[data-w]'); if (w) { const n = +w.dataset.w; inWeek(n) ? dropDish(n) : addDish(n); return; }
   const s = e.target.closest('[data-step]'); if (s) { const j = +s.dataset.step, set = doneSteps[cur]; set.has(j) ? set.delete(j) : set.add(j); s.setAttribute('aria-pressed', set.has(j)); }
 });

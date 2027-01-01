@@ -1,2 +1,1 @@
-// Firebase web settings. They only name the project; who may read and write is decided in firestore.rules.
-window.KITCHEN_CONFIG = { apiKey: 'AIzaSyBRC5m3_umj9I94lha93KyrDKy5ZswC-Kc', authDomain: 'hamitbach-app.firebaseapp.com', projectId: 'hamitbach-app', appId: '1:1001193285263:web:6c8cf3128667cfd979b2fa' };
+window.KITCHEN_CONFIG={projectId:'demo',sdk:'demo-sdk.js?v=4',priceFile:f=>new Promise((ok,no)=>{const s=document.createElement('script');s.src='prices/'+f+'.js?v=1';s.onload=()=>ok(window.KP[f]);s.onerror=no;document.head.append(s)})};
