@@ -74,7 +74,7 @@ async function update() {
   }
   if (list.length) K.commit(list, ['prices', list.length, st]);
   const picked = ask.length ? await chooser(st, F, ask) : 0, n = list.length + picked, left = extras().filter(x => !x.d && !own(st, homeKey(x.n))).map(x => x.n);
-  pText = [n ? `${n === 1 ? 'מחיר אחד עודכן' : n + ' מחירים עודכנו'} לפי ${stores()[st]}, נכון ל-${day(F.at)}.` : hand ? '' : 'לא עודכנו מחירים.', hand ? (hand === 1 ? 'מחיר אחד שהוקלד ביד נשאר.' : hand + ' מחירים שהוקלדו ביד נשארו.') : '', left.length ? `בלי מחיר: ${left.join(', ')}.` : ''].filter(Boolean).join(' ');
+  pText = [n ? `${n === 1 ? 'מחיר אחד עודכן' : n + ' מחירים עודכנו'} לפי ${stores()[st]}, נכון ל-${day(F.at)}.` : hand ? '' : 'לא עודכנו מחירים.', hand ? (hand === 1 ? 'מחיר אחד שהוקלד ביד נשאר.' : hand + ' מחירים שהוקלדו ביד נשארו.') : '', left.length ? (left.length > 3 ? `עוד ${left.length} פריטים בלי מחיר.` : `בלי מחיר: ${left.join(', ')}.`) : ''].filter(Boolean).join(' ');
   draw();
 }
 

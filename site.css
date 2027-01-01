@@ -346,7 +346,7 @@ input:not([type=checkbox]),select{min-height:48px;border:2px solid var(--ink);ba
 .upd:active{background:var(--green);color:#fff}
 .upd:disabled{border-color:var(--line);color:var(--mut)}
 body[data-page=home] .store select{max-width:32vw}
-.pm:not(:empty){padding-top:12px;font-size:15px;line-height:1.45;color:var(--mut)}
+.pm:not(:empty){padding:12px 0;font-size:15px;line-height:1.45;color:var(--mut)}
 .pick{position:fixed;inset:auto 0 0;width:100%;max-width:560px;height:min(86dvh,760px);max-height:none;margin:0 auto;padding:0;border:0;border-top:6px solid var(--sun);background:#fff;color:var(--ink);overscroll-behavior:contain}
 .pick[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
 .pick::backdrop{background:rgb(22 29 24/.62)}
