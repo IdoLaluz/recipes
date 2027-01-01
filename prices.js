@@ -25,7 +25,7 @@ async function loadPrices(st) {
   const f = fileOf(st); if (!f) return null;
   if (!files[f] || Date.now() - files[f].got > 36e5) {
     const j = await getFile(f);
-    files[f] = { got: Date.now(), at: j.at, list: j.i.map(([c, n, p, z, d], i) => ({ c, n, p, z, d, i, r: words(n), w: words(n).map(stem) })), by: {} };
+    files[f] = { got: Date.now(), at: j.at, list: j.i.map(([c, n, p, z, d, m], i) => ({ c, n, p, z, d, m, i, r: words(n), w: words(n).map(stem) })), by: {} };
     for (const x of files[f].list) files[f].by[x.c] = x;
   }
   return files[f];
@@ -40,7 +40,7 @@ function search(F, text) {
   for (const r of use) r.s = (full.length ? 0 : r.h.reduce((a, v, i) => a + (v > 0 ? 9 * rare[i] : 0), 0)) + r.h.reduce((a, v) => a + 2 * v, 0) + (r.x.w.length && hit(r.x.w[0], T[0]) >= 2 ? 4 : 0) - r.x.w.length * .15;
   use.sort((a, b) => b.s - a.s || a.x.i - b.x.i);
   const seen = new Set(), hits = [];
-  for (const { x } of use) { const k = x.n + x.z + x.p; if (!seen.has(k)) { seen.add(k); hits.push(x); } if (hits.length === 30) break; }
+  for (const { x } of use) { const k = x.n + x.z + x.p; if (!seen.has(k)) { seen.add(k); hits.push(x); } if (hits.length === 20) break; }
   return { hits, exact: full.length > 0 };
 }
 
@@ -87,14 +87,14 @@ function chooser(st, F, queue) {
     const rows = t => {
       const { hits, exact } = search(F, t), { q } = amount(queue[i].n);
       return (hits.length && exact ? '' : `<p class="pkN">${hits.length ? `לא מצאתי בדיוק את זה ב${esc(stores()[st])}. אולי אחד מאלה, או שם אחר בחיפוש:` : `לא מצאתי ב${esc(stores()[st])}. אפשר לחפש בשם אחר, או לדלג ולהקליד מחיר ביד.`}</p>`) +
-        `<ul>${hits.slice(0, exact ? 30 : 8).map(x => `<li><button type="button" data-c="${esc(x.c)}"><span class="nm">${esc(x.n)}</span><b>${money(x.p)}</b><span class="q">${esc([x.z, x.d && 'במבצע ' + x.d].filter(Boolean).join(' · '))}${q > 1 ? `${x.z || x.d ? ' · ' : ''}ל-${q}: ${money(round(x.p * q))}` : ''}</span></button></li>`).join('')}</ul>`;
+        `<ul>${hits.slice(0, exact ? 20 : 8).map(x => `<li><button type="button" data-c="${esc(x.c)}"><span class="nm">${esc(x.n)}</span><b>${money(x.p)}</b><span class="q">${esc([x.z, x.m, x.d && 'במבצע ' + x.d, q > 1 && `ל-${q}: ${money(round(x.p * q))}`].filter(Boolean).join(' · '))}</span></button></li>`).join('')}</ul>`;
     };
     const show = () => {
       if (i >= queue.length) return end();
       const x = queue[i], { base } = amount(x.n);
-      dlg.innerHTML = `<div class="pkT"><p>${queue.length > 1 ? `${i + 1} מתוך ${queue.length} · ` : ''}${esc(stores()[st])}</p><button type="button" class="tx" data-end>סגירה</button><h2 id="pkH">${esc(x.n)}</h2>
+      dlg.innerHTML = `<div class="pkT"><p>${queue.length > 1 ? `${i + 1} מתוך ${queue.length} · ` : ''}${esc(stores()[st])}</p><button type="button" class="tx" data-end>סגירה</button><h2 id="pkH" tabindex="-1">${esc(x.n)}</h2>
         <label class="vh" for="pkI">חיפוש מוצר</label><input id="pkI" type="search" autocomplete="off" enterkeyhint="search" value="${esc(base)}"></div><div class="pkL" aria-live="polite">${rows(base)}</div><button type="button" class="pkS" data-skip>${queue.length > 1 ? 'לדלג על הפריט הזה' : 'בלי לבחור'}</button>`;
-      dlg.querySelector('.pkL').scrollTop = 0;
+      dlg.querySelector('.pkL').scrollTop = 0; if (dlg.open) dlg.querySelector('h2').focus();
     };
     dlg.addEventListener('input', e => { if (e.target.id === 'pkI') { const L = dlg.querySelector('.pkL'); L.innerHTML = rows(e.target.value); L.scrollTop = 0; } });
     dlg.addEventListener('keydown', e => { if (e.target.id === 'pkI' && e.key === 'Enter') { e.preventDefault(); e.target.blur(); } });
@@ -104,7 +104,7 @@ function chooser(st, F, queue) {
       else if (e.target.closest('[data-skip]')) { i++; show(); } else if (e.target.closest('[data-end]') || e.target === dlg) end();
     });
     dlg.addEventListener('close', () => { dlg.remove(); done(n); });
-    show(); dlg.showModal(); dlg.querySelector('h2').tabIndex = -1; dlg.querySelector('h2').focus();
+    show(); dlg.showModal(); dlg.querySelector('h2').focus();
   });
 }
 const money = v => (Number.isInteger(v) ? v : v.toFixed(2)) + ' ₪';
